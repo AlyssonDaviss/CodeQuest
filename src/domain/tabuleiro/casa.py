@@ -1,13 +1,16 @@
 from abc import ABC, abstractmethod
+from ..progressao.recompensa import Recompensa
 
 
 class Casa(ABC):
     """Unidade da região, com um desafio de programação."""
 
-    def __init__(self, numero: int, desafio) -> None:
+    def __init__(self, numero: int, desafio, recompensa: Recompensa | None = None) -> None:
         self._numero = numero
         self._desafio = desafio
+        self._recompensa = recompensa
         self._concluida = False
+        self._recompensa_coletada = False
 
     @property
     def numero(self) -> int:
@@ -32,10 +35,6 @@ class Casa(ABC):
         """Volta a casa ao estado de não concluída."""
         self._concluida = False
 
-    def _marcar_concluida(self) -> None:
-        """Marca a casa como concluída (as filhas chamam quando for a hora)."""
-        self._concluida = True
-
     @abstractmethod
     def _tratar_aprovacao(self) -> None:
         """O que acontece quando o código do desafio é aprovado."""
@@ -43,3 +42,14 @@ class Casa(ABC):
     @abstractmethod
     def _tratar_reprovacao(self) -> None:
         """O que acontece quando o código do desafio é reprovado."""
+
+    def _marcar_concluida(self) -> None:
+        """Marca a casa como concluida"""
+        self._concluida = True 
+
+    def coletar_recompensa(self) -> Recompensa | None:
+        """Entrega a recompensa uma única vez, e só se a casa estiver concluída."""
+        if not self._concluida or self._recompensa_coletada:
+            return None
+        self._recompensa_coletada = True
+        return self._recompensa
