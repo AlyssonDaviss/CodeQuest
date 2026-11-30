@@ -36,7 +36,7 @@ class FimDaTrilhaErro(ErroTabuleiro):
 
 #Sandbox
 
-class ErroSandbox(Exeption):
+class ErroSandbox(CodeQuestErro):
     """Classe base de todos os erros na sandbox"""
     pass
 
