@@ -1,0 +1,41 @@
+---
+name: Reportar bug
+description: O que não está funcionando como deveria?
+title: "[Bug]: "
+labels: "bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo com o máximo de detalhes.
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria ter acontecido?
+      placeholder: Ex. Não deveria ter conseguido guardar o item com o inventário lotado
+    validations:
+      required: true
+
+  - type: textarea
+    id: atual
+    attributes:
+      label: Comportamento atual
+      description: O que está acontecendo?
+      placeholder: Ex. Consegui guardar um item mesmo com o inventário lotado
+    validations:
+      required: true
+      
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Como podemos reproduzir esse erro?
+      value: |
+      1.
+      2.
+      3.
+      ...
+    validations:
+      required: true
