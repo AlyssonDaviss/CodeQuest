@@ -1,2 +1,9 @@
+from domain.combate.acoes.acao import Acao
+from domain.itens.item import Item
+from __future__ import annotations
+
 class Recompensa:
-    pass
+    def __init__(self, xp: int, item: Item, acao_desbloqueada: Acao | None =  None):
+        self.xp = xp
+        self.item = item
+        self.acao_desbloqueada = acao_desbloqueada
