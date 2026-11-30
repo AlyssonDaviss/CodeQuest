@@ -26,16 +26,16 @@ body:
       placeholder: Ex. Consegui guardar um item mesmo com o inventário lotado
     validations:
       required: true
-      
+
   - type: textarea
     id: passos
     attributes:
       label: Passos para reproduzir
       description: Como podemos reproduzir esse erro?
       value: |
-      1.
-      2.
-      3.
-      ...
+        1.
+        2.
+        3.
+        ...
     validations:
       required: true
