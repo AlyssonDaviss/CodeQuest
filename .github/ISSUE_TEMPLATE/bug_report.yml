@@ -39,3 +39,16 @@ body:
         ...
     validations:
       required: true
+
+  - type: dropdown
+    id: sistema-operacional
+    attributes:
+      label: Sistema Operacional
+      description: Qual sistema você estava usando quando o problema ocorreu?
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Outro
+    validations:
+      required: false

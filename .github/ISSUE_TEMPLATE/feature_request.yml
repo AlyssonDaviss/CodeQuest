@@ -18,7 +18,7 @@ body:
       required: true
 
   - type: textarea
-    id: solução
+    id: solucao
     attributes:
       label: "Solução proposta"
       description: "Descreva como você imagina a funcionalidade funcionando."
@@ -41,7 +41,7 @@ body:
     id: alternativas
     attributes:
       label: "Alternativas consideradas (opcional)"
-      description: "Outras soluções ou contornos (workarounds) que você já usou antes de abrir a issue"
+      description: "Outras soluções ou contornos (workarounds) que você avaliou antes de abrir a issue"
 
   - type: checkboxes
     id: checklist
