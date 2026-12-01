@@ -1,0 +1,53 @@
+name: Solicitação de Feature
+description: "Sugira uma nova funcionalidade ou melhoria para o projeto."
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo para ajudar na avaliação da feature.
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: "Problema ou necessidade"
+      description: "Qual problema isso resolve ou qual cenário de uso você tem?"
+      placeholder: "Ex.: Hoje não consigo passar para a próxima região"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucao
+    attributes:
+      label: "Solução proposta"
+      description: "Descreva como você imagina a funcionalidade funcionando."
+      placeholder: "Ser possível ir para a próxima região após concluir a última casa dela"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: "Impacto estimado"
+      options:
+        - Baixo
+        - Médio
+        - Alto
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: "Alternativas consideradas (opcional)"
+      description: "Outras soluções ou contornos (workarounds) que você avaliou antes de abrir a issue"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Checklist"
+      options:
+        - label: "Busquei por issues semelhantes antes de abrir esta"
+          required: true
+        - label: "Estou disposto a ajudar na implementação ou testes"
