@@ -93,3 +93,8 @@ Execução da suíte de testes:
 ```bash
 uv run pytest
 ```
+
+Para ativar a verificação local automática de commits padronizados:
+```bash
+uv run pre-commit install --hook-type commit-msg
+```
