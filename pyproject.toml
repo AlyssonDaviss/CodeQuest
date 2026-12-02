@@ -1,8 +1,21 @@
 [dependency-groups]
 dev = [
+    "commitizen>=4.20.1",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.commitizen]
+name = "cz_customize"
+
+[tool.commitizen.customize]
+# Valida: <tipo>(<escopo opcional>): <descrição em minúsculo sem ponto final no fim>
+schema_pattern = "^(feat|fix|docs|refactor|test|style|chore)(\\([a-z0-9-]+\\))?: [a-z0-9à-ú ,_-]+[^.]$"
+
+# Mensagem de erro exibida caso o colega erre o formato
+schema = "<tipo>(<escopo>): <descrição em minúsculo e sem ponto final>"
+example = "feat(auth): adiciona autenticacao via token"
