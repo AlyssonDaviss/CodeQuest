@@ -1,13 +1,22 @@
+[project]
+name = "codequest"
+version = "0.1.0"
+requires-python = ">=3.13"
+
 [dependency-groups]
 dev = [
     "commitizen>=4.20.1",
+    "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "typeguard>=4.6.1",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "--typeguard-packages=domain"
 
 [tool.commitizen]
 name = "cz_customize"
@@ -19,3 +28,22 @@ schema_pattern = "^(feat|fix|docs|refactor|test|style|chore)(\\([a-z0-9-]+\\))?:
 # Mensagem de erro exibida caso o colega erre o formato
 schema = "<tipo>(<escopo>): <descrição em minúsculo e sem ponto final>"
 example = "feat(auth): adiciona autenticacao via token"
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+exclude = [".venv", "__pycache__", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+files = ["src", "tests"]
+mypy_path = "src"
+namespace_packages = true
+explicit_package_bases = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = true

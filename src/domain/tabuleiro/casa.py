@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from ..progressao.recompensa import Recompensa
+from domain.progressao.recompensa import Recompensa
 
 
 class Casa(ABC):
@@ -21,7 +21,7 @@ class Casa(ABC):
         return self._desafio
 
     @property
-    def concluida(self) -> bool:
+    def concluir(self) -> bool:
         return self._concluida
 
     def registrar_resultado(self, aprovado: bool) -> None:
@@ -45,7 +45,7 @@ class Casa(ABC):
 
     def _marcar_concluida(self) -> None:
         """Marca a casa como concluida"""
-        self._concluida = True 
+        self._concluida = True
 
     def coletar_recompensa(self) -> Recompensa | None:
         """Entrega a recompensa uma única vez, e só se a casa estiver concluída."""

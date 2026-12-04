@@ -6,3 +6,31 @@ repos:
         entry: uv run python -m commitizen check --commit-msg-file
         language: system
         stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff Linter
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: Ruff Formatter
+        entry: uv run ruff format
+        language: system
+        types: [python]
+
+      - id: mypy
+        name: Mypy Static Type Check
+        entry: uv run mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: pytest-typeguard
+        name: Pytest + Typeguard Runtime Check
+        entry: uv run pytest
+        language: system
+        types: [python]
+        pass_filenames: false

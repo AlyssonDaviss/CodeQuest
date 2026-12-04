@@ -101,6 +101,10 @@ def executar(dados: dict) -> dict:
                 "variaveis": {}
             }
 
+    capturadas = {}
+    for nome_var in variaveis_capturadas:
+        if nome_var in ambiente:
+            valor = ambiente[nome_var]
 
 
 

@@ -1,6 +1,7 @@
+from __future__ import annotations
 from domain.combate.acoes.acao import Acao
 from domain.itens.item import Item
-from __future__ import annotations
+
 
 class Recompensa:
     def __init__(self, xp: int, item: Item, acao_desbloqueada: Acao | None =  None):
