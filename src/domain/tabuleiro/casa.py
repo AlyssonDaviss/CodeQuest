@@ -24,6 +24,13 @@ class Casa(ABC):
     def concluir(self) -> bool:
         return self._concluida
 
+    @concluir.setter
+    def concluir(self, estado):
+        if isinstance(estado, bool):
+            self._concluida = estado
+        elif isinstance(eval(estado), bool):
+            self._concluida = eval(estado)
+
     def registrar_resultado(self, aprovado: bool) -> None:
         """Repassa o resultado do código do desafio ao gancho correspondente."""
         if aprovado:
