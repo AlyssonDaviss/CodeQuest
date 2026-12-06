@@ -1,5 +1,6 @@
 from .item import Item
 
+
 class Inventario:
     def __init__(self, capacidade: int, itens: list[Item]):
         self.capacidade = capacidade

@@ -1,12 +1,14 @@
-from .regiao import Regiao
+from domain.nucleo.erros import FimDaTrilhaErro
+
 from .casa import Casa
-from nucleo.erros import *
+from .regiao import Regiao
+
 
 class Trilha:
     def __init__(self, regioes: list[Regiao]) -> None:
         self._regioes = list(regioes)
-        self._i_regiao = 0         # Indice da região atual
-        self._i_casa = 0           # Indice da casa atual
+        self._i_regiao = 0  # Indice da região atual
+        self._i_casa = 0  # Indice da casa atual
 
     # Coleta de informações
     def regiao_atual(self) -> Regiao:
@@ -31,7 +33,7 @@ class Trilha:
 
     def o_jogo_acabou(self) -> bool:
         """ndica se o jogador está na última casa da trilha e já a concluiu"""
-        return not self.tem_proxima_casa() and self.casa_atual().concluida
+        return not self.tem_proxima_casa() and self.casa_atual()._concluida
 
     # Movimentação
     def avancar(self) -> Casa:

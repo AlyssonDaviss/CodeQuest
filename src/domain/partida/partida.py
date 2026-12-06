@@ -1,6 +1,6 @@
+from ..nucleo.enums.partida import EstadoPartida
 from ..personagens.player import Player
 from ..tabuleiro.trilha import Trilha
-from ..nucleo.enums.partida import EstadoPartida
 
 
 class Partida:
@@ -21,24 +21,25 @@ class Partida:
     # Início
     def iniciar(self) -> None:
         # Inicia uma nova partida
-        ...
+        raise NotImplementedError
 
     # Gerência
     def perder_tentativa(self) -> None:
         # Faz o player perder uma das suas tentativas
-        ...
+        raise NotImplementedError
 
     def perder(self) -> None:
         # Encerra a partida após perder todas as tentativas
-        ...
+        raise NotImplementedError
 
     def avancar(self) -> bool:
         # Avança de casa
         if self._estado is EstadoPartida.EM_ANDAMENTO:
             if self.trilha.o_jogo_acabou():
                 self.finalizar()
-                return True  # Podemos verificar esse retorno melhor quando fizermos o controlador
-            ...
+                return True  # Podemos verificar esse retorno melhor
+                # quando fizermos o controlador
+            raise NotImplementedError
         else:
             raise ValueError("Só pode avançar partidas em andamento.")
 
@@ -46,7 +47,7 @@ class Partida:
     @property
     def terminou(self) -> bool:
         # Indica se a partida chegou ao fim (finalizada ou perdida)
-        ...
+        raise NotImplementedError
 
     # Fim
     def finalizar(self) -> None:

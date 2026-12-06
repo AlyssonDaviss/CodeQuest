@@ -1,11 +1,14 @@
 from abc import ABC, abstractmethod
+
 from domain.progressao.recompensa import Recompensa
 
 
 class Casa(ABC):
     """Unidade da região, com um desafio de programação."""
 
-    def __init__(self, numero: int, desafio, recompensa: Recompensa | None = None) -> None:
+    def __init__(
+        self, numero: int, desafio, recompensa: Recompensa | None = None
+    ) -> None:
         self._numero = numero
         self._desafio = desafio
         self._recompensa = recompensa

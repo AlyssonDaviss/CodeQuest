@@ -1,8 +1,8 @@
-from .casa import Casa
+from ..combate.batalha import Batalha
+from ..desafio.desafio import Desafio
 from ..nucleo.enums.batalha import ResultadoBatalha
 from ..progressao.recompensa import Recompensa
-from ..desafio.desafio import Desafio
-from ..combate.batalha import Batalha
+from .casa import Casa
 
 
 class CasaBatalha(Casa):
@@ -12,8 +12,13 @@ class CasaBatalha(Casa):
     Batalha. A casa só fica concluída quando a batalha termina em vitória.
     """
 
-    def __init__(self, numero: int, desafio: Desafio, batalha: Batalha, 
-                 recompensa: Recompensa | None = None) -> None:
+    def __init__(
+        self,
+        numero: int,
+        desafio: Desafio,
+        batalha: Batalha,
+        recompensa: Recompensa | None = None,
+    ) -> None:
         super().__init__(numero, desafio, recompensa)
         self._batalha = batalha
 
@@ -44,11 +49,12 @@ class CasaBatalha(Casa):
     # Trabalha em cima do resultado da batalha
     def verificar_resultado(self) -> ResultadoBatalha:
         # Ler o resultado que a BATALHA deu.
-        resultado = ...
+        # depois de implementar substitua os raises por return resultado
+        resultado = NotImplementedError
 
         # Se ainda está em andamento: não fazer nada.
         if resultado == ResultadoBatalha.EM_ANDAMENTO:
-            return resultado
+            raise resultado
 
         # Se o inimigo foi derrotado: marcar a casa como concluída.
         if resultado == ResultadoBatalha.VITORIA:
@@ -58,4 +64,4 @@ class CasaBatalha(Casa):
         elif resultado == ResultadoBatalha.DERROTA:
             self.reiniciar()
 
-        return resultado
+        raise resultado

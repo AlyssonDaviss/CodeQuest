@@ -7,4 +7,4 @@ class EstadoPartida(Enum):
     NAO_INICIADA = "nao_iniciada"
     EM_ANDAMENTO = "em_andamento"
     FINALIZADA = "finalizada"  # o jogador completou a trilha
-    PERDIDA = "perdida"        # as tentativas acabaram
+    PERDIDA = "perdida"  # as tentativas acabaram

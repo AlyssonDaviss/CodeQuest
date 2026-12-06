@@ -1,5 +1,6 @@
 from personagem import Personagem
 
+
 class Player(Personagem):
     """
     Classe do personagem controlado pelo jogador
@@ -13,5 +14,6 @@ class Player(Personagem):
     acoes (list[Acao]): Lista de ações disponíveis ao player
     equipamentos (list[Equipamento]):  Lista com os equipamentos do playe --> OBS: Verificar se é mesmo necessário
     """
+
 
 # Fazer esqueleto das classes que se relacionarão com Player primerio

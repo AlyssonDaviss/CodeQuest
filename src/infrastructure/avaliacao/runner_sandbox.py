@@ -1,50 +1,77 @@
-from src.domain.nucleo.erros import FuncaoProibidaErro
-
 import ast
-import contextlib
 import builtins
-import sys
+import contextlib
 import io
-import json
+from collections.abc import Callable
+from typing import Any
+
+from domain.nucleo.erros import FuncaoProibidaErro
 
 """Em BUILTINS_PROIBIDOS seria bom restringir property, classmethod e staticmethod, mas aí não
 daria para criar desafios de POO"""
 
-BUILTINS_PROIBIDOS = {"exec", "eval", "compile", "exit", "quit", "globals", "locals",
-"vars", "dir", "getattr", "setattr", "delattr", "hasattr",
-"memoryview", "object", "type", "super", "bytearray"}
+BUILTINS_PROIBIDOS = {
+    "exec",
+    "eval",
+    "compile",
+    "exit",
+    "quit",
+    "globals",
+    "locals",
+    "vars",
+    "dir",
+    "getattr",
+    "setattr",
+    "delattr",
+    "hasattr",
+    "memoryview",
+    "object",
+    "type",
+    "super",
+    "bytearray",
+}
 
-#cria o dicionário dos builtins que funcionam na sandbox
+# cria o dicionário dos builtins que funcionam na sandbox
 BUILTINS_PERMITIDOS = {
     name: valor
     for name, valor in vars(builtins).items()
     if name not in BUILTINS_PROIBIDOS
-    }
+}
 
-#substituição de funções de interação com terminal
-NO_OPEN = lambda *args, **kargs: None
+
+# substituição de funções de interação com terminal
+def NO_OPEN(*args, **kargs) -> None:
+    return None
+
 
 BUILTINS_PERMITIDOS["print"] = NO_OPEN
 BUILTINS_PERMITIDOS["breakpoint"] = NO_OPEN
 BUILTINS_PERMITIDOS["help"] = NO_OPEN
 
 
-
-#opção para funções proibidas se quiser informar ao jogador que são proibidas
-def _bloquear(nome: str, motivo: str) -> None:
+# opção para funções proibidas se quiser informar ao jogador que são proibidas
+def _bloquear(nome: str, motivo: str) -> Callable[..., Any]:
 
     def _funcao_bloquada(*args, **kargs):
         """*args e **kargs são apenas uma lixeira para os argumentos das funções bloquadas"""
         raise FuncaoProibidaErro(nome, motivo)
+
     return _funcao_bloquada
 
 
-BUILTINS_PERMITIDOS["input"] = _bloquear("input", "passes os valores pelo argumento das funções ou por atribuição nas variáveis")
-BUILTINS_PERMITIDOS["open"] = _bloquear("open", "navegar pela estrutura de pastas e modificar arquivos é proibido")
-BUILTINS_PERMITIDOS["__import__"] = _bloquear("imort", "importações são restritas e determinadas pelo comando do desafio")
+BUILTINS_PERMITIDOS["input"] = _bloquear(
+    "input",
+    "passes os valores pelo argumento das funções ou por atribuição nas variáveis",
+)
+BUILTINS_PERMITIDOS["open"] = _bloquear(
+    "open", "navegar pela estrutura de pastas e modificar arquivos é proibido"
+)
+BUILTINS_PERMITIDOS["__import__"] = _bloquear(
+    "imort", "importações são restritas e determinadas pelo comando do desafio"
+)
 
 
-#validação de segurança no código
+# validação de segurança no código
 def _validar_ast(codigo: str) -> None:
     arvore_sintatica = ast.parse(codigo)
     for no in ast.walk(arvore_sintatica):
@@ -53,14 +80,13 @@ def _validar_ast(codigo: str) -> None:
 
 
 def executar(dados: dict) -> dict:
-    codigo_usuario : str = dados["codigo"]
-    testes : list[str] = dados["testes"]
-    variaveis_capturadas : list[str] = dados["variaveis_capturadas"]
+    codigo_usuario: str = dados["codigo"]
+    testes: list[str] = dados["testes"]
+    variaveis_capturadas: list[str] = dados["variaveis_capturadas"]
 
     ambiente = {"__builtins__": BUILTINS_PERMITIDOS}
 
-
-    #executa o código do jogador
+    # executa o código do jogador
     try:
         _validar_ast(codigo_usuario)
 
@@ -68,29 +94,42 @@ def executar(dados: dict) -> dict:
         redirecionado para io.StringIO()"""
         with contextlib.redirect_stdout(io.StringIO()):
             exec(codigo_usuario, ambiente)
+
+        return {
+            "aprovado": True,
+            "motivo": "SEM_ERROS",
+            "mensagem": "Parabéns",
+            "variaveis": variaveis_capturadas,
+        }
     except Exception as e:
-        return{
+        return {
             "aprovado": False,
             "motivo": "ERRO_DE_EXECUÇÃO",
             "mensagem": f"{type(e).__name__}: {e}",
-            "variaveis": {}
-            }
+            "variaveis": variaveis_capturadas,
+        }
 
     """verifica os asserts e retorna quando não passar, mas ainda
     precisa ser melhorado para trabalhar com todos os
     asserts em simultaneo"""
-    for i, teste in enumerate(teste, start=1):
+    for i, teste in enumerate(testes, start=1):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 exec(teste, ambiente)
 
+            return {
+                "aprovado": True,
+                "motivo": "SEM_ERROS",
+                "mensagem": "Parabéns",
+                "variaveis": variaveis_capturadas,
+            }
         except AssertionError as e:
             msg = str(e) if str(e) else f"Falha no teste {i}"
             return {
                 "aprovado": False,
                 "motivo": "TESTE_FALHOU",
                 "mensagem": msg,
-                "variaveis": {}
+                "variaveis": variaveis_capturadas,
             }
 
         except Exception as e:
@@ -98,15 +137,11 @@ def executar(dados: dict) -> dict:
                 "aprovado": False,
                 "motivo": "ERRO_DE_EXECUÇÃO",
                 "mensagem": f"Erro ao avaliar teste {i}: {type(e).__name__}: {e}",
-                "variaveis": {}
+                "variaveis": variaveis_capturadas,
             }
 
     capturadas = {}
     for nome_var in variaveis_capturadas:
         if nome_var in ambiente:
             valor = ambiente[nome_var]
-
-
-
-
-
+            capturadas[nome_var] = valor
