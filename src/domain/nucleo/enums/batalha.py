@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ResultadoBatalha(Enum):
+class ResultadoBatalha(StrEnum):
     """Situação de uma batalha, informada pela própria Batalha."""
 
     EM_ANDAMENTO = "em_andamento"
