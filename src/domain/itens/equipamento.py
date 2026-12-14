@@ -1,4 +1,4 @@
-from .item import Item
+from src.domain.itens.item import Item
 
 
 class Equipamento(Item):

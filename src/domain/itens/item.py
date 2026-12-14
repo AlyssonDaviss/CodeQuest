@@ -1,9 +1,7 @@
-# from abc import ABC
-
-"Implementar os como classe abstrata"
+from abc import ABC
 
 
-class Item:
+class Item(ABC):
     """
     Item que é utilizável pelo Player
     """
