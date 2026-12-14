@@ -51,3 +51,13 @@ class FuncaoProibidaErro(ErroSandbox):
         self.nome = nome
         self.motivo = motivo
         super().__init__(f"'{nome}' não pode ser usado: {motivo}.")
+
+class ErroCombate(CodeQuestErro):
+    """Erro durante uma batalha."""
+
+    mensagem_padrao = "Erro no combate."
+
+class CombateEncerradoErro(ErroCombate):
+    """Ação pedida em uma batalha que já acabou."""
+
+    mensagem_padrao = "O combate já terminou."
