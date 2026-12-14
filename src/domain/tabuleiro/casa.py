@@ -24,15 +24,8 @@ class Casa(ABC):
         return self._desafio
 
     @property
-    def concluir(self) -> bool:
+    def concluida(self) -> bool:
         return self._concluida
-
-    @concluir.setter
-    def concluir(self, estado):
-        if isinstance(estado, bool):
-            self._concluida = estado
-        elif isinstance(eval(estado), bool):
-            self._concluida = eval(estado)
 
     def registrar_resultado(self, aprovado: bool) -> None:
         """Repassa o resultado do código do desafio ao gancho correspondente."""
@@ -54,7 +47,7 @@ class Casa(ABC):
         """O que acontece quando o código do desafio é reprovado."""
 
     def _marcar_concluida(self) -> None:
-        """Marca a casa como concluida"""
+        """Marca a casa como concluída."""
         self._concluida = True
 
     def coletar_recompensa(self) -> Recompensa | None:
