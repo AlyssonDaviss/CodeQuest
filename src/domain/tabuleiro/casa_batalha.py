@@ -3,6 +3,7 @@ from ..desafio.desafio import Desafio
 from ..nucleo.enums.batalha import ResultadoBatalha
 from ..progressao.recompensa import Recompensa
 from .casa import Casa
+from ..nucleo.erros import CombateEncerradoErro
 
 
 class CasaBatalha(Casa):
@@ -37,7 +38,9 @@ class CasaBatalha(Casa):
         # O código foi aprovado: começa a batalha.
         # Implementar a Batalha primeiro (ela decide como o "iniciar" se chama).
         # NÃO marcar a casa como concluída aqui: quem conclui é o resultado da batalha.
-        ...
+        if self.concluida:
+            raise CombateEncerradoErro()
+        self._batalha.iniciar()  # nome provisório: troque pelo que o COM-06 definir
 
     def _tratar_reprovacao(self) -> None:
         # Antes de tudo: se a casa já foi concluída, lançar CombateEncerradoErro.

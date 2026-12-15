@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class EstadoPartida(Enum):
+class EstadoPartida(StrEnum):
     """Situação em que a partida se encontra."""
 
     NAO_INICIADA = "nao_iniciada"

@@ -51,3 +51,38 @@ class FuncaoProibidaErro(ErroSandbox):
         self.nome = nome
         self.motivo = motivo
         super().__init__(f"'{nome}' não pode ser usado: {motivo}.")
+
+
+# Combate
+
+class ErroCombate(CodeQuestErro):
+    """Erro durante uma batalha."""
+
+    mensagem_padrao = "Erro no combate."
+
+class CombateEncerradoErro(ErroCombate):
+    """Ação pedida em uma batalha que já acabou."""
+
+    mensagem_padrao = "O combate já terminou."
+
+
+# Inventario
+
+class ErroInventario(CodeQuestErro):
+    """Erro ao manipular o inventário."""
+
+    mensagem_padrao = "Erro no inventário."
+
+
+class EmpilhavelErro(ErroInventario):
+    "Erro ao tentar empilhar um item no inventário"
+
+    mensagem_padrao = "Erro ao manipular pilha do item no inventário"
+
+
+# Itens
+
+class ErroItem(CodeQuestErro):
+    """Erro ao lidar com um tipo de item"""
+
+    mensagem_padrao = "Erro ao manipular item."
