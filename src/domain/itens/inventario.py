@@ -15,8 +15,5 @@ class Inventario:
     def esta_cheio(self):
         raise NotImplementedError
 
-    def empilhar(self):
-        raise NotImplementedError
-
     def descartar(self):
         raise NotImplementedError

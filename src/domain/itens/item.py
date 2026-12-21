@@ -9,3 +9,4 @@ class Item(ABC):
     def __init__(self, nome: str, descricao: str):
         self.nome = nome
         self.descricao = descricao
+        super().__init__()
