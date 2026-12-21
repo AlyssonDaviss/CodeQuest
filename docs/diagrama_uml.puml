@@ -1,0 +1,396 @@
+@startuml CodeQuest
+title CodeQuest - Diagrama UML com divisão em frentes e módulos
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+package "domain.nucleo" {
+  class Exception
+  class CodeQuestErro {
+    -mensagem_padrao: str
+    -_mensagem: str
+    +mensagem(): str
+  }
+  class ErroTabuleiro
+  class FimDaTrilhaErro
+  class ErroSandbox
+  class FuncaoProibidaErro {
+    nome: str
+    motivo: str
+  }
+  class ErroCombate
+  class CombateEncerradoErro
+  class AcaoInvalidaErro
+  class ErroInventario
+  class EmpilhavelErro
+  class InventarioCheioErro
+  class ErroItem
+  enum EstadoPartida {
+    NAO_INICIADA
+    EM_ANDAMENTO
+    FINALIZADA
+    PERDIDA
+  }
+  enum ResultadoBatalha {
+    EM_ANDAMENTO
+    VITORIA
+    DERROTA
+  }
+  enum SlotsEquipaveis {
+    CABECA
+    TRONCO
+    MAO_ESQUERDA
+    MAO_DIREITA
+    PERNAS
+    PES
+  }
+  enum StatusPersonagem {
+    NORMAL
+    ENVENENADO
+    MORTO
+  }
+  enum TipoAcao {
+    ATAQUE_FISICO
+    HABILIDADE_CODIGO
+    CURA
+  }
+  class EquipavelMixin {
+    equipado: bool
+    +equipar(): void
+    +desequipar(): void
+  }
+  class EmpilhavelMixin {
+    pilha_maxima: int
+    pilha_atual: int
+    +empilhar(): void
+    +pilha_cheia(): bool
+  }
+  class ObservavelMixin {
+    -observadores: list
+    +adicionar_observador(observador): void
+    +remover_observador(observador): void
+    +notificar_observadores(evento: str, dados: dict): void
+  }
+  Exception <|-- CodeQuestErro
+  CodeQuestErro <|-- ErroTabuleiro
+  ErroTabuleiro <|-- FimDaTrilhaErro
+  CodeQuestErro <|-- ErroSandbox
+  ErroSandbox <|-- FuncaoProibidaErro
+  CodeQuestErro <|-- ErroCombate
+  ErroCombate <|-- CombateEncerradoErro
+  ErroCombate <|-- AcaoInvalidaErro
+  CodeQuestErro <|-- ErroInventario
+  ErroInventario <|-- EmpilhavelErro
+  ErroInventario <|-- InventarioCheioErro
+  CodeQuestErro <|-- ErroItem
+}
+package "domain.personagens" {
+  abstract class Personagem {
+    nome: str
+    pontos_vida_max: int
+    -_pontos_vida: int
+    ataque: int
+    defesa: int
+    status: str | bool | None
+    +receber_dano(dano: int): void
+    +curar_vida(pontos_cura: int): void
+    +esta_vivo(): str | bool | None
+    {abstract} +atacar(): void
+    {abstract} +defender(): void
+  }
+  class Player {
+    -xp: int
+    -nivel: int
+    -vidas: int
+    -inventario: Inventario
+    -acoes: list<Acao>
+    -equipamentos: list<Equipamento>
+    +avancar_casa(casa: Casa): void
+    +equipar(equipamento: Equipamento): void
+    +usar_consumivel(consumivel: Consumivel): void
+    +usar_poder(poder: Acao): bool
+    +acoes_disponiveis(): list<Acao>
+    +desbloquear_acao(acao: Acao): void
+    +ganhar_xp(quantidade: int): void
+    +subir_nivel(): void
+    +perder_vida(): void
+    +enfrentar(inimigo: Inimigo): void
+  }
+  class Inimigo {
+    -itens_loot: list<Item>
+    -recompensa: Recompensa
+    +dropar_loot(): list<Item>
+    +escolher_acao(): str
+  }
+  class Boss {
+    -item_chave: ItemChave
+    +dropar_loot(): list<Item>
+  }
+  Personagem <|-- Player
+  Personagem <|-- Inimigo
+  Inimigo <|-- Boss
+}
+ObservavelMixin <|-- Player
+Personagem ..> StatusPersonagem
+package "domain.itens" {
+  abstract class Item {
+    nome: str
+    descricao: str
+    -empilhavel: bool
+  }
+  class Equipamento {
+    bonus_ataque: int
+    bonus_defesa: int
+    tipo_bonus: str
+    equipado: bool
+    slot: SlotsEquipaveis
+  }
+  class Consumivel {
+    efeito: int
+    quantidade: int
+    +usar(): void
+    +esta_esgotado(): bool
+  }
+  class ItemChave {
+    conceito_programacao: str
+  }
+  class Inventario {
+    capacidade: int
+    itens: list<Item>
+    +adicionar(): void
+    +remover(): void
+    +esta_cheio(): bool
+    +descartar(): void
+    -empilhar(item: Item): bool
+  }
+  Item <|-- Equipamento
+  Item <|-- Consumivel
+  Item <|-- ItemChave
+  Equipamento --|> EquipavelMixin
+  Inventario "1" o-- "0..*" Item : guarda
+}
+package "domain.desafio" {
+  class Desafio {
+    enunciado: str
+    codigo_inicial: str
+    testes: list<str>
+  }
+  class EditorDeCodigo {
+    -codigo_atual: str
+    +definir_codigo_inicial(codigo: str): void
+    +obter_codigo(): str
+    +enviar_para_avaliacao(): bool
+  }
+  interface IAvaliadorCodigo {
+    +avaliar(codigo: str, desafio: Desafio): bool
+  }
+  Desafio "1" *-- "1" EditorDeCodigo : contém
+  EditorDeCodigo "1" *-- "1" IAvaliadorCodigo : possui
+  IAvaliadorCodigo ..> Desafio : testa com asserts
+}
+package "domain.combate" {
+  abstract class Acao {
+    deesbloqueada: bool
+    desafio: Desafio
+    -nome: str
+    -tipo: TipoAcao
+    {abstract} +executar(): void
+  }
+  class Batalha {
+    -turno: int
+    -jogador: Player
+    -inimigo: Inimigo
+    +reiniciar(): void
+    +executar_turno(acao: Acao): void
+    +terminou(): bool
+    +vencedor(): Personagem
+    -penalizar_reprovacao(): void
+  }
+  Acao ..> Desafio : exige
+  Acao ..> TipoAcao
+  Batalha ..> ResultadoBatalha : informa
+  Batalha "1" o-- "1" Player : envolve
+  Batalha "1" o-- "1" Inimigo : envolve
+  Batalha ..> Acao : executa
+  Batalha ..> IAvaliadorCodigo : depende de
+}
+package "domain.progressao" {
+  class Recompensa {
+    xp: int
+    item: Item
+    acao_desbloqueada: Acao | None
+    +aplicar(jogador: Player): void
+  }
+  Recompensa "0..1" --> "0..1" Item : concede
+  Recompensa "0..1" --> "0..1" Acao : desbloqueia
+  Recompensa ..> Player : recebe
+}
+package "domain.eventos" {
+  class Evento {
+  }
+}
+package "domain.tabuleiro" {
+  abstract class Casa {
+    -_numero: int
+    -_desafio: Desafio
+    -_recompensa: Recompensa | None
+    -_concluida: bool
+    -_recompensa_coletada: bool
+    +numero(): int
+    +desafio(): Desafio
+    +concluida(): bool
+    +registrar_resultado(aprovado: bool): void
+    +reiniciar(): void
+    +coletar_recompensa(): Recompensa | None
+    {abstract} -_tratar_aprovacao(): void
+    {abstract} -_tratar_reprovacao(): void
+    +iniciar(jogador: Player): void
+  }
+  class CasaComum {
+    -_tratar_aprovacao(): void
+    -_tratar_reprovacao(): void
+  }
+  class CasaEvento {
+    -_evento: Evento
+    -recompensa_perdida: bool
+    +evento(): Evento
+    -_tratar_aprovacao(): void
+    -_tratar_reprovacao(): void
+    +conceder_recompensa(jogador: Player): void
+    +perder_recompensa(): void
+    +derrotar_inimigo(inimigo: Inimigo): void
+  }
+  class CasaBatalha {
+    -_batalha: Batalha
+    -inimigo: Inimigo
+    +batalha(): Batalha
+    +reiniciar(): void
+    +verificar_resultado(): ResultadoBatalha
+    +iniciar_batalha(jogador: Player): Batalha
+  }
+  class Regiao {
+    -_nome: str
+    -_conteudo_python: str
+    -_casas: list<Casa>
+    -boss: Boss
+    -item_chave_necessario: ItemChave
+    +nome(): str
+    +conteudo_python(): str
+    +casas(): list<Casa>
+    +casa_inicial(): Casa
+    +casa_final(): Casa
+    +esta_concluida(): bool
+    +reiniciar(): void
+    +liberada_para(jogador: Player): bool
+  }
+  class Trilha {
+    -_regioes: list<Regiao>
+    -_i_regiao: int
+    -_i_casa: int
+    -nome: str
+    +regiao_atual(): Regiao
+    +casa_atual(): Casa
+    +tem_proxima_casa(): bool
+    +o_jogo_acabou(): bool
+    +avancar(): Casa
+    +reiniciar(): void
+    +obter_regiao(indice: int): Regiao
+    +proxima_regiao(atual: Regiao): Regiao
+  }
+  Casa <|-- CasaComum
+  Casa <|-- CasaEvento
+  Casa <|-- CasaBatalha
+  Casa "1" *-- "1" Desafio : contém
+  Casa "0..1" o-- "0..1" Recompensa : coleta
+  CasaEvento "1" --> "1" Evento : executa
+  CasaEvento "0..1" --> "0..1" Inimigo : pode derrotar por evento especial
+  CasaBatalha "1" --> "1" Batalha : inicia
+  CasaBatalha "1" --> "1" Inimigo : rival da casa
+  Regiao "1" *-- "1..*" Casa : agrupa
+  Regiao "1" --> "1" Boss : possui
+  Regiao "0..1" --> "0..1" ItemChave : exige para liberar
+  Trilha "1" *-- "1..*" Regiao : agrupa
+}
+package "domain.partida" {
+  class Partida {
+    -_player: Player
+    -_trilha: Trilha
+    -_tentativas: int
+    -_estado: EstadoPartida
+    -batalha_atual: Batalha
+    +player(): Player
+    +trilha(): Trilha
+    +iniciar(): void
+    +perder_tentativa(): void
+    +perder(): void
+    +avancar(): bool
+    +terminou(): bool
+    +finalizar(): void
+    +refazer_casa(): void
+    +reiniciar(): void
+  }
+  Partida "1" --> "1" Player : controla
+  Partida "1" --> "1" Trilha : percorre
+  Partida "1" --> "0..1" Batalha : batalha em curso
+  Partida ..> EstadoPartida : possui
+  Partida ..> IAvaliadorCodigo : depende de
+}
+Player "1" *-- "1" Inventario : possui
+Player "0..1" o-- "0..*" Equipamento : equipa
+Player "0..1" o-- "0..*" Acao : dispõe de
+Inimigo "0..1" --> "0..1" Recompensa : entrega ao ser derrotado
+Inimigo "0..1" --> "1..*" Item : dropa ao ser derrotado
+Boss "1" --> "1..*" ItemChave : dropa ao ser derrotado
+package "infrastructure.avaliacao" {
+  class RunnerSandbox {
+    +executar(dados: dict): dict
+    -_validar_ast(codigo: str): void
+  }
+  class AvaliadorSubprocessoLocal {
+    -timeout_segundos: int
+    +avaliar(codigo: str, desafio: Desafio): bool
+    -executar_isolado(codigo: str): bool
+  }
+  class AvaliadorMock {
+    -resultado_simulado: bool
+    +avaliar(codigo: str, desafio: Desafio): bool
+  }
+  IAvaliadorCodigo <|.. AvaliadorSubprocessoLocal
+  IAvaliadorCodigo <|.. AvaliadorMock
+  RunnerSandbox ..> FuncaoProibidaErro : lança
+  RunnerSandbox ..> Desafio : avalia codigo/testes
+}
+package "infrastructure.persistencia" {
+  interface IRepositorio {
+    +salvar(partida: Partida): bool
+    +carregar(): Partida
+    +atualizar(partida: Partida): bool
+    +excluir(): bool
+  }
+  class RepositorioJSON {
+    -caminho_arquivo: str
+  }
+  class RepositorioMemoria
+  class CarregadorDeConteudo
+  IRepositorio <|.. RepositorioJSON
+  IRepositorio <|.. RepositorioMemoria
+  RepositorioJSON ..> Partida : persiste
+  CarregadorDeConteudo ..> Trilha : carrega
+}
+package "application" {
+  class ControladorJogo {
+  }
+  ControladorJogo ..> Partida
+  ControladorJogo ..> IRepositorio
+  ControladorJogo ..> RunnerSandbox
+}
+package "presentation" {
+  class App
+  class TelaTrilha
+  class TelaBatalha
+  class JanelaEditor
+  App --> ControladorJogo
+  TelaTrilha --> ControladorJogo
+  TelaBatalha --> ControladorJogo
+  JanelaEditor --> ControladorJogo
+}
+@enduml
