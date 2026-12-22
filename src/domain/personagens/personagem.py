@@ -1,16 +1,18 @@
 from abc import ABC, abstractmethod
 
+from src.domain.nucleo.erros import CodeQuestErro
+
 
 class Personagem(ABC):
     """Classe abstrata para personagens:
 
     Attributes:
-    nome (str): Representa o nome do personagem
+    _nome (str): Representa o nome do personagem
     _pontos_vida (int): Representa a quantidade de pontos de vida que o personagem possui
-    pontos_vida_max (int): Representa a quantidade máxima de pontos de vida de um personagem
-    ataque (int): Representa a quantidade de pontos de vida que o personagem retira do oponente ao atacar
-    defesa (int): Representa a quantidade de dano recebido que um personagem pode anular
-    status (str): Representa o estado do personagem (morto ou vivo)
+    _pontos_vida_max (int): Representa a quantidade máxima de pontos de vida de um personagem
+    _ataque (int): Representa a quantidade de pontos de vida que o personagem retira do oponente ao atacar
+    _defesa (int): Representa a quantidade de dano recebido que um personagem pode anular
+    _vivo (bool): Indica se o personagem está vivo ou não
     """
 
     def __init__(
@@ -19,32 +21,105 @@ class Personagem(ABC):
         pontos_vida_max: int,
         ataque: int,
         defesa: int,
-        status: str | None | bool = None,
+        vivo: bool
     ) -> None:
-        self.nome = nome
-        self.pontos_vida_max = pontos_vida_max
+        self._nome = nome
+        self._pontos_vida_max = pontos_vida_max
         self._pontos_vida = pontos_vida_max
-        self.ataque = ataque
-        self.defesa = defesa
-        self.status = status
+        self._ataque = ataque
+        self._defesa = defesa
+        self._vivo = vivo
+
+    # Abaixo temos os getters e setters dos atríbutos de Personagem ( achei melhor todos ter )
+
+    @property
+    def nome(self) -> str:
+        return self._nome
+
+    @nome.setter
+    def nome(self, nome) -> None:
+        if isinstance(nome, str): # Deve ser uma string
+            if len(nome) <= 100: # Decidi por deixar o limite de caracteres em 100
+                self._nome = nome
+            else:
+                raise CodeQuestErro("O atributo 'nome' do personagem deve ter no máximo 100 caracteres")
+        else:
+            raise CodeQuestErro("O atributo 'nome' do personagem deve ser do tipo 'str'")
+
+    @property
+    def pontos_vida_max(self) -> int:
+        return self._pontos_vida_max
+
+    @pontos_vida_max.setter
+    def pontos_vida_max(self, pontos_max) -> None:
+        if isinstance(pontos_max, int): # Deve ser um inteiro
+            self._pontos_vida_max = pontos_max
+        else:
+            raise CodeQuestErro("O atributo 'pontos_vida_max' do personagem deve ser do tipo 'int'")
+
+    @property
+    def pontos_vida(self) -> int:
+        return self._pontos_vida
+
+    @pontos_vida.setter
+    def pontos_vida(self, pontos_vida) -> None:
+        if isinstance(pontos_vida, int): # Deve ser um inteiro
+            if pontos_vida <= self.pontos_vida_max: # Não pode ser um valor maior que o que está em 'pontos_vida_max'
+                self._pontos_vida = pontos_vida
+            else:
+                raise CodeQuestErro("O atributo 'pontos_vida' do personagem deve ser menor ou igual que 'pontos_vida_max'")
+        else:
+            raise CodeQuestErro("O atributo 'pontos_vida' deve ser do tipo 'int'")
+
+    @property
+    def ataque(self) -> int:
+        return self._ataque
+
+    @ataque.setter
+    def ataque(self, ataque) -> None:
+        if isinstance(ataque, int): # Deve ser um inteiro
+            self._ataque = ataque
+        else:
+            raise CodeQuestErro("O atributo 'ataque' do personagem deve ser do tipo 'int'")
+
+    @property
+    def defesa(self) -> int:
+        return self._defesa
+
+    @defesa.setter
+    def defesa(self, defesa) -> None:
+        if isinstance(defesa, int): # Deve ser um inteiro
+            self._defesa = defesa
+        else:
+            raise CodeQuestErro("O atributo 'defesa' do personagem deve ser do tipo 'int'")
+
+    @property
+    def vivo(self) -> bool:
+        return self._vivo
+
+    @vivo.setter
+    def vivo(self, valor) -> None:
+        if isinstance(valor, bool): # Deve ser um booleano
+            self._vivo = valor
+        else:
+            raise CodeQuestErro("O atributo 'vivo' do personagem deve ser do tipo 'bool'")
+
+    # Abaixo temos os métodos de Personagem
 
     def receber_dano(self, dano: int) -> None:
         """
         Subtrai pontos de vida do personagem conforme o dano recebido
         """
-        self._pontos_vida -= dano
+        self.pontos_vida -= dano
 
     def curar_vida(self, pontos_cura: int) -> None:
         """
         Recupera a vida do personagem conforme os pontos de cura recebidos
         """
-        if self._pontos_vida + pontos_cura > self.pontos_vida_max:
-            self._pontos_vida = self.pontos_vida_max
+        if self.pontos_vida + pontos_cura >= self.pontos_vida_max:
+            self.pontos_vida = self.pontos_vida_max
         else:
-            self._pontos_vida += pontos_cura
-
-    def esta_vivo(self) -> str | None | bool:  # o tipo ainda não está bem definido
-        return self.status
+            self.pontos_vida += pontos_cura
 
     @abstractmethod
     def atacar(self):
