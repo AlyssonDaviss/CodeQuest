@@ -57,7 +57,7 @@ class CasaBatalha(Casa):
 
         # Se ainda está em andamento: não fazer nada.
         if resultado == ResultadoBatalha.EM_ANDAMENTO:
-            raise resultado
+            return resultado
 
         # Se o inimigo foi derrotado: marcar a casa como concluída.
         if resultado == ResultadoBatalha.VITORIA:
@@ -67,4 +67,4 @@ class CasaBatalha(Casa):
         elif resultado == ResultadoBatalha.DERROTA:
             self.reiniciar()
 
-        raise resultado
+        return resultado
