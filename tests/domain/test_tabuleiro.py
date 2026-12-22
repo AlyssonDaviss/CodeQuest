@@ -29,18 +29,18 @@ def test_nasce_nao_concluida(desafio_stub: MagicMock) -> None:
 
 def test_aprovado_conclui(desafio_stub: MagicMock) -> None:
     casa = CasaComum(1, desafio_stub)
-    casa.concluir = True
-    assert casa._concluida is True
+    casa.registrar_resultado(aprovado=True)
+    assert casa.concluida is True
 
 
 def test_reprovado_nao_conclui(desafio_stub: MagicMock) -> None:
     casa = CasaComum(1, desafio_stub)
-    casa.concluir = False
-    assert casa._concluida is False
+    casa.registrar_resultado(aprovado=False)
+    assert casa.concluida is False
 
 
 def test_reiniciar(desafio_stub: MagicMock) -> None:
     casa = CasaComum(1, desafio_stub)
-    casa.concluir = False
+    casa.registrar_resultado(aprovado=True)
     casa.reiniciar()
-    assert casa._concluida is False
+    assert casa.concluida is False
