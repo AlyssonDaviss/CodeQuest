@@ -36,6 +36,19 @@ class FimDaTrilhaErro(ErroTabuleiro):
 
     mensagem_padrao = "Não há próxima casa: você chegou ao fim da trilha."
 
+# Partida
+
+
+class ErroPartida(CodeQuestErro):
+    """Erro no estado ou nas regras gerais da partida."""
+
+    mensagem_padrao = "Erro na partida."
+
+class PartidaJaIniciadaErro(ErroPartida):
+    """A partida já foi iniciada e não pode ser iniciada novamente."""
+
+    mensagem_padrao = "A partida já foi iniciada."
+
 
 # Sandbox
 
@@ -55,6 +68,7 @@ class FuncaoProibidaErro(ErroSandbox):
 
 # Combate
 
+
 class ErroCombate(CodeQuestErro):
     """Erro durante uma batalha."""
 
@@ -67,6 +81,7 @@ class CombateEncerradoErro(ErroCombate):
 
 
 # Inventario
+
 
 class ErroInventario(CodeQuestErro):
     """Erro ao manipular o inventário."""
@@ -81,6 +96,7 @@ class EmpilhavelErro(ErroInventario):
 
 
 # Itens
+
 
 class ErroItem(CodeQuestErro):
     """Erro ao lidar com um tipo de item"""

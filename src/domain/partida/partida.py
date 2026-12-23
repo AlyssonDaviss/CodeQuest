@@ -1,7 +1,7 @@
-from ..nucleo.enums.partida import EstadoPartida
+from ..nucleo.enums.partida import EstadoPartida, pode_transicionar
 from ..personagens.player import Player
 from ..tabuleiro.trilha import Trilha
-
+from ..nucleo.erros import PartidaJaIniciadaErro
 
 class Partida:
     def __init__(self, player: Player, trilha: Trilha, tentativas: int) -> None:
@@ -18,10 +18,16 @@ class Partida:
     def trilha(self) -> Trilha:
         return self._trilha
 
+    @property
+    def estado(self) -> EstadoPartida:
+        return self._estado
+
     # Início
     def iniciar(self) -> None:
         # Inicia uma nova partida
-        raise NotImplementedError
+        if not pode_transicionar(self._estado, EstadoPartida.EM_ANDAMENTO):
+            raise PartidaJaIniciadaErro()
+        self._estado = EstadoPartida.EM_ANDAMENTO
 
     # Gerência
     def perder_tentativa(self) -> None:
