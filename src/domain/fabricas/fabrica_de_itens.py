@@ -1,4 +1,4 @@
-from src.domain.itens.item import Item
+from domain.itens.item import Item
 
 
 class ItemFactory:

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.domain.nucleo.erros import CodeQuestErro
+from domain.nucleo.erros import CodeQuestErro
 
 
 class Personagem(ABC):

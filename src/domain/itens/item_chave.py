@@ -1,4 +1,4 @@
-from src.domain.itens.item import Item
+from domainns.item import Item
 
 
 class ItemChave(Item):
