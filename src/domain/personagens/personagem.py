@@ -21,7 +21,7 @@ class Personagem(ABC):
         pontos_vida_max: int,
         ataque: int,
         defesa: int,
-        vivo: bool
+        vivo: bool = True
     ) -> None:
         self._nome = nome
         self._pontos_vida_max = pontos_vida_max
@@ -38,6 +38,7 @@ class Personagem(ABC):
 
     @nome.setter
     def nome(self, nome) -> None:
+        nome = nome.strip() # Eliminando espaços inúteis
         if isinstance(nome, str): # Deve ser uma string
             if len(nome) <= 100: # Decidi por deixar o limite de caracteres em 100
                 self._nome = nome
@@ -53,7 +54,10 @@ class Personagem(ABC):
     @pontos_vida_max.setter
     def pontos_vida_max(self, pontos_max) -> None:
         if isinstance(pontos_max, int): # Deve ser um inteiro
-            self._pontos_vida_max = pontos_max
+            if pontos_max > 0: # O personagem deve ter pelo menos 1 ponto de vida
+                self._pontos_vida_max = pontos_max
+            else:
+                raise CodeQuestErro("O atributo 'pontos_vida_max' não pode ser menor ou igual a 0")
         else:
             raise CodeQuestErro("O atributo 'pontos_vida_max' do personagem deve ser do tipo 'int'")
 
@@ -65,7 +69,12 @@ class Personagem(ABC):
     def pontos_vida(self, pontos_vida) -> None:
         if isinstance(pontos_vida, int): # Deve ser um inteiro
             if pontos_vida <= self.pontos_vida_max: # Não pode ser um valor maior que o que está em 'pontos_vida_max'
-                self._pontos_vida = pontos_vida
+                if pontos_vida >= 0: # Não pode ser um valor negativo
+                    self._pontos_vida = pontos_vida
+                    if pontos_vida == 0:
+                        self._vivo = False
+                else:
+                    raise CodeQuestErro("O atributo 'pontos_vida' do personagem não pode ser negativo")
             else:
                 raise CodeQuestErro("O atributo 'pontos_vida' do personagem deve ser menor ou igual que 'pontos_vida_max'")
         else:
@@ -78,7 +87,10 @@ class Personagem(ABC):
     @ataque.setter
     def ataque(self, ataque) -> None:
         if isinstance(ataque, int): # Deve ser um inteiro
-            self._ataque = ataque
+            if ataque >= 0: # Não pode ser valor negativo
+                self._ataque = ataque
+            else:
+                raise CodeQuestErro("O atributo 'ataque' do personagem não pode ser negativo")
         else:
             raise CodeQuestErro("O atributo 'ataque' do personagem deve ser do tipo 'int'")
 
@@ -89,7 +101,10 @@ class Personagem(ABC):
     @defesa.setter
     def defesa(self, defesa) -> None:
         if isinstance(defesa, int): # Deve ser um inteiro
-            self._defesa = defesa
+            if defesa >= 0: # Não pode ser valor negativo
+                self._defesa = defesa
+            else:
+                raise CodeQuestErro("O atributo 'defesa' do personagem não pode ser negativo")
         else:
             raise CodeQuestErro("O atributo 'defesa' do personagem deve ser do tipo 'int'")
 
@@ -97,19 +112,14 @@ class Personagem(ABC):
     def vivo(self) -> bool:
         return self._vivo
 
-    @vivo.setter
-    def vivo(self, valor) -> None:
-        if isinstance(valor, bool): # Deve ser um booleano
-            self._vivo = valor
-        else:
-            raise CodeQuestErro("O atributo 'vivo' do personagem deve ser do tipo 'bool'")
-
     # Abaixo temos os métodos de Personagem
 
     def receber_dano(self, dano: int) -> None:
         """
         Subtrai pontos de vida do personagem conforme o dano recebido
         """
+        if dano >= self.pontos_vida:
+            self.pontos_vida = 0
         self.pontos_vida -= dano
 
     def curar_vida(self, pontos_cura: int) -> None:
@@ -118,8 +128,22 @@ class Personagem(ABC):
         """
         if self.pontos_vida + pontos_cura >= self.pontos_vida_max:
             self.pontos_vida = self.pontos_vida_max
+        self.pontos_vida += pontos_cura
+
+    def reviver(self, pontos_vida: int | None = None) -> None:
+        """
+        Revive o personagem, com uma quantidade determinada de pontos de vida (pontos_vida),
+        por padrão é revivido com a capacidade máxima de pontos de vida
+        """
+        if pontos_vida == 0:
+            raise CodeQuestErro("Um personagem não pode ser revivido com 0 pontos de vida")
+        if pontos_vida is None: # Caso não seja passado o argumento 'pontos_vida'
+            self.pontos_vida = self.pontos_vida_max
+        elif pontos_vida > self.pontos_vida_max: # Se 'pontos_vida' for maior que 'pontos_vida_max', então o personagem ficará com a quantidade máxima
+            self.pontos_vida = self.pontos_vida_max
         else:
-            self.pontos_vida += pontos_cura
+            self.pontos_vida = pontos_vida
+        self._vivo = True # Revive o personagem
 
     @abstractmethod
     def atacar(self):
