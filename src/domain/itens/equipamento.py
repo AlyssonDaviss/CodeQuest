@@ -1,7 +1,7 @@
-from domainns.item import Item
+from domain.itens.item import Item
 from domain.nucleo.erros import ErroItem
-from domainleo.enums.equipamento import SlotsEquipaveis
-from domainleo.mixins import EquipavelMixin
+from domain.nucleo.enums.equipamento import SlotsEquipaveis
+from domain.nucleo.mixins import EquipavelMixin
 
 
 class Equipamento(EquipavelMixin, Item):
