@@ -1,7 +1,7 @@
 from ..nucleo.enums.partida import EstadoPartida, pode_transicionar
 from ..personagens.player import Player
 from ..tabuleiro.trilha import Trilha
-from ..nucleo.erros import PartidaJaIniciadaErro
+from ..nucleo.erros import PartidaJaIniciadaErro, PartidaNaoEmAndamentoErro
 
 class Partida:
     def __init__(self, player: Player, trilha: Trilha, tentativas: int) -> None:
@@ -22,6 +22,10 @@ class Partida:
     def estado(self) -> EstadoPartida:
         return self._estado
 
+    @property
+    def tentativas(self) -> int:
+        return self._tentativas
+
     # Início
     def iniciar(self) -> None:
         # Inicia uma nova partida
@@ -32,11 +36,17 @@ class Partida:
     # Gerência
     def perder_tentativa(self) -> None:
         # Faz o player perder uma das suas tentativas
-        raise NotImplementedError
+        if self._estado is not EstadoPartida.EM_ANDAMENTO:
+            raise PartidaNaoEmAndamentoErro()
+        self._tentativas -= 1
+        if self._tentativas == 0:
+            self.perder()
 
     def perder(self) -> None:
         # Encerra a partida após perder todas as tentativas
-        raise NotImplementedError
+        if not pode_transicionar(self._estado, EstadoPartida.PERDIDA):
+            raise PartidaNaoEmAndamentoErro
+        self._estado = EstadoPartida.PERDIDA
 
     def avancar(self) -> bool:
         # Avança de casa

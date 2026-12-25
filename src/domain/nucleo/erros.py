@@ -49,6 +49,15 @@ class PartidaJaIniciadaErro(ErroPartida):
 
     mensagem_padrao = "A partida já foi iniciada."
 
+class PartidaNaoEmAndamentoErro(ErroPartida):
+    """Ação pedida quando a partida não está em andamento."""
+
+    mensagem_padrao = "A partida não está em andamento."
+
+class PartidaEncerradaErro(ErroPartida):
+    """Ação pedida depois que a partida já terminou."""
+
+    mensagem_padrao = "A partida já foi encerrada."
 
 # Sandbox
 
