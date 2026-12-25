@@ -1,5 +1,5 @@
 from domain.itens.item import Item
-from domainleo.mixins import EmpilhavelMixin
+from domain.nucleo.mixins import EmpilhavelMixin
 
 
 class Consumivel(EmpilhavelMixin, Item):
