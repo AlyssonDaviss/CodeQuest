@@ -387,10 +387,12 @@ package "presentation" {
   class App
   class TelaTrilha
   class TelaBatalha
-  class JanelaEditor
+  class TelaEditorCodigo
+  class GerenciadorTelas
   App --> ControladorJogo
   TelaTrilha --> ControladorJogo
   TelaBatalha --> ControladorJogo
-  JanelaEditor --> ControladorJogo
+  TelaEditorCodigo --> ControladorJogo
+  GerenciadorTelas --> ControladorJogo
 }
 @enduml
