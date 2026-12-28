@@ -59,6 +59,16 @@ class PartidaEncerradaErro(ErroPartida):
 
     mensagem_padrao = "A partida já foi encerrada."
 
+class CasaNaoConcluidaErro(CodeQuestErro):
+    """Erro ao tentar avançar sem concluir a casa atual."""
+
+    mensagem_padrao = "A casa atual não foi concluída."
+
+class PartidaIncompletaErro(CodeQuestErro):
+    """Erro ao tentar finalizar a partida com casas ainda pendentes."""
+
+    mensagem_padrao = "Ainda existem casas a serem concluídas na partida."
+
 # Sandbox
 
 

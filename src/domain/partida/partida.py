@@ -1,7 +1,13 @@
 from ..nucleo.enums.partida import EstadoPartida, pode_transicionar
+from ..nucleo.erros import (
+    CasaNaoConcluidaErro,
+    PartidaIncompletaErro,
+    PartidaJaIniciadaErro,
+    PartidaNaoEmAndamentoErro,
+)
 from ..personagens.player import Player
 from ..tabuleiro.trilha import Trilha
-from ..nucleo.erros import PartidaJaIniciadaErro, PartidaNaoEmAndamentoErro
+
 
 class Partida:
     def __init__(self, player: Player, trilha: Trilha, tentativas: int) -> None:
@@ -50,29 +56,32 @@ class Partida:
 
     def avancar(self) -> bool:
         # Avança de casa
-        if self._estado is EstadoPartida.EM_ANDAMENTO:
-            if self.trilha.o_jogo_acabou():
-                self.finalizar()
-                return True  # Podemos verificar esse retorno melhor
-                # quando fizermos o controlador
-            raise NotImplementedError
-        else:
-            raise ValueError("Só pode avançar partidas em andamento.")
+        if self._estado is not EstadoPartida.EM_ANDAMENTO:
+            raise PartidaNaoEmAndamentoErro()
+        # Verifica o fim do jog
+        if self.trilha.o_jogo_acabou():
+            self.finalizar()
+            return True  # Podemos verificar esse retorno melhor quando fizermos o controlador
+        # Verifica se a casa pode avançar
+        casa = self.trilha.casa_atual()
+        if not casa.concluida:
+            raise CasaNaoConcluidaErro
+        # Andar
+        self.trilha.avancar()
+        return False
 
     # Consulta
     @property
     def terminou(self) -> bool:
         # Indica se a partida chegou ao fim (finalizada ou perdida)
-        raise NotImplementedError
+        return self.estado is EstadoPartida.FINALIZADA or self.estado is EstadoPartida.PERDIDA
 
     # Fim
     def finalizar(self) -> None:
         # Finaliza a partida
-        if self._estado is EstadoPartida.EM_ANDAMENTO:
-            if self.trilha.o_jogo_acabou():
-                self._estado = EstadoPartida.FINALIZADA
-            else:
-                raise ValueError("Ainda existem casas não finalizadas.")
+        if self.estado is not EstadoPartida.EM_ANDAMENTO:
+            raise PartidaNaoEmAndamentoErro
+        if self.trilha.o_jogo_acabou():
+            self._estado = EstadoPartida.FINALIZADA
         else:
-            raise ValueError("Só pode finalizar partidas em andamento.")
-        # Trocar o ValueError por erros próprios (domain/erros) depois
+            raise PartidaIncompletaErro
