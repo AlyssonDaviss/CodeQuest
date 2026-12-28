@@ -1,4 +1,3 @@
-from domain.itens.item import Item
 
 
 class ItemFactory:

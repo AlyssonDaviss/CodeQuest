@@ -8,11 +8,11 @@ class Consumivel(EmpilhavelMixin, Item):
     """
 
     def __init__(
-        self, 
-        nome: str, 
-        descricao: str, 
+        self,
+        nome: str,
+        descricao: str,
         pilha_maxima: int,
-        efeito: int, 
+        efeito: int,
         quantidade: int
     ):
         super().__init__(

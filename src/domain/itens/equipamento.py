@@ -1,6 +1,6 @@
 from domain.itens.item import Item
-from domain.nucleo.erros import ErroItem
 from domain.nucleo.enums.equipamento import SlotsEquipaveis
+from domain.nucleo.erros import ErroItem
 from domain.nucleo.mixins import EquipavelMixin
 
 
