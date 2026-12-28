@@ -3,11 +3,16 @@ Tela de batalha com informações sobre os dois oponentes.
 Também exibe botão para o inventário, botão para as ações do player e botão de abandonar batalha
 """
 
-from typing import Any
-
 import customtkinter as ctk
 
+from presentation.app import App
+from presentation.navigation.gerenciador_telas import GerenciadorTelas
+from presentation.screens.tela_base import TelaBase
 
-class TelaBatalha(ctk.CTkFrame):
-    def __init__(self, master: Any, **kwargs):
-        super().__init__(master, **kwargs)
+
+class TelaBatalha(TelaBase):
+    def __init__(self, master: App, gerenciador: GerenciadorTelas):
+        super().__init__(master, gerenciador)
+
+    def criar_widgets(self):
+        pass

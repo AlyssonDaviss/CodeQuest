@@ -12,8 +12,11 @@ sistema = platform.system()
 ctk.set_appearance_mode("dark")
 
 class App(ctk.CTk):
-    def __init__(self, fg_color: str | tuple[str, str] | None = None, **kwargs):
-        super().__init__(fg_color, **kwargs)
+    """
+    Janela única do sistema com título, dimensões e afins. As telas específicas estão vinculadas a ela
+    """
+    def __init__(self):
+        super().__init__()
 
         self.title("CodeQuest")
 
@@ -35,8 +38,3 @@ class App(ctk.CTk):
                 # self.iconphoto(True, icone)
 
         self.after(0, configurar_janela) # Previne falhas na inicialização ao garantir que o CustomTkinter já terminou suas configurações internas
-
-
-
-janela = App()
-janela.mainloop()
