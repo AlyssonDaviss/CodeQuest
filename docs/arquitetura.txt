@@ -1,49 +1,60 @@
-```
 codequest/
 │
-├── data/                        # Arquivos de dados, persistência e assets
-│   ├── conteudo_trilha.json     # Definição das trilhas, regiões e desafios (CarregadorDeConteudo)
-│   └── save_slot_1.json         # Arquivo de salvamento do progresso do jogador
+├── .github/                                # Configurações e modelos de colaboração do GitHub
+│   ├── ISSUE_TEMPLATE/                     # Modelos para abertura de issues
+│   └── CONTRIBUTING.md                     # Orientações para contribuir com o projeto
 │
-├── docs/                        # Documentação do projeto
-│   ├── arquitetura.png          # Diagrama arquitetural (Tkinter -> Controle -> Domínio)
-│   ├── diagrama_classes.md      # Diagrama UML atualizado com Padrões e Mixins
-│   └── README.md                # Justificativas de design, uso de SOLID e divisão do grupo
+├── data/                                   # Conteúdo do jogo e dados salvos
+│   ├── conteudo/                           # Dados usados para montar o jogo
+│   │   ├── regioes/                        # Dados das regiões
+│   │   └── trilha.json                     # Definição da trilha
+│   └── saves/                              # Arquivos de salvamento
 │
-├── src/                         # Código-fonte principal
-│   │
-│   ├── presentation/            # Camada de Apresentação (Tkinter) - Sem regras de negócio
-│   │   ├── app.py               # Ponto de entrada da interface gráfica
-│   │   ├── tela_trilha.py       # Exibe o mapa, vida e XP do jogador
-│   │   ├── tela_batalha.py      # Interface de turnos e ações
-│   │   └── janela_editor.py     # Modal com o enunciado do desafio e entrada de código
-│   │
-│   ├── application/             # Camada de Aplicação / Controle
-│   │   └── controlador_jogo.py  # Orquestrador que liga a UI ao Domínio e à Infraestrutura
-│   │
-│   ├── domain/                  # Camada de Domínio (POO pura, independente de UI/Infra)
-│   │   ├── personagens.py       # Classes Personagem, Player, Inimigo, Boss
-│   │   ├── itens.py             # Classes Item, ItemChave, Equipamento, Consumivel, Inventario
-│   │   ├── mundo.py             # Classes Trilha, Regiao, Casa (e subtipos), Partida
-│   │   ├── combate.py           # Classes Batalha, Acao
-│   │   ├── codigo.py            # Classes Desafio, EditorDeCodigo
-│   │   ├── interfaces.py        # Abstrações (ex: IAvaliadorCodigo) garantindo DIP
-│   │   ├── enums.py             # StatusPersonagem, TipoAcao, EstadoPartida
-│   │   ├── mixins.py            # ObservavelMixin (Padrão Observer)
-│   │   └── erros.py             # Exceções personalizadas (CodeQuestError, etc.)
-│   │
-│   └── infrastructure/          # Camada de Infraestrutura (I/O, processos externos)
-│       ├── avaliador_local.py   # Implementa IAvaliadorCodigo rodando subprocessos com timeout
-│       ├── avaliador_mock.py    # Dublê de IAvaliadorCodigo para testes rápidos
-│       └── repositorio_json.py  # Implementa leitura/escrita da classe Salvar e CarregadorDeConteudo
+├── docs/                                   # Documentação e diagramas do projeto
+│   ├── arquitetura.txt                     # Estrutura de diretórios e responsabilidades
+│   ├── diagrama_uml.puml                   # Diagrama UML em PlantUML
+│   └── README.md                           # Documentação complementar do projeto
 │
-├── tests/                       # Suíte de testes automatizados (pytest)
-│   ├── conftest.py              # Fixtures globais (ex: instâncias de Player e Inimigo)
-│   ├── test_combate.py          # Testes polimórficos de ataques e uso de itens
-│   ├── test_avaliador.py        # Testes do subprocesso de código (isolamento e timeout)
-│   └── test_inventario.py       # Testes de limites de capacidade e exceções
+├── src/                                    # Código-fonte da aplicação
+│   ├── application/                        # Orquestra os casos de uso do jogo
+│   │
+│   ├── domain/                             # Regras e conceitos centrais do domínio do jogo
+│   │   ├── combate/                        # Batalhas, turnos e ações de combate
+│   │   │   └── acoes/                      # Ações disponíveis durante o combate
+│   │   ├── desafio/                        # Desafios e edição de código
+│   │   ├── eventos/                        # Eventos do jogo
+│   │   ├── fabricas/                       # Fábricas de casas, inimigos e itens
+│   │   ├── itens/                          # Itens, equipamentos, consumíveis e inventário
+│   │   ├── nucleo/                         # Avaliador, repositório, mixins e erros do domínio
+│   │   │   └── enums/                      # Enumerações de batalha, equipamento e partida
+│   │   ├── partida/                        # Estado e regras da partida
+│   │   ├── personagens/                    # Personagens, jogadores, inimigos e chefes
+│   │   ├── progressao/                     # Recompensas e progressão do jogador
+│   │   └── tabuleiro/                      # Trilhas, regiões e tipos de casa
+│   │
+│   ├── infrastructure/                     # Integrações, avaliação de código e persistência
+│   │   ├── avaliacao/                      # Avaliadores e execução isolada de código
+│   │   │   ├── avaliador_local.py          # Avaliação local de código
+│   │   │   ├── avaliador_mock.py           # Avaliador simulado para testes
+│   │   │   └── runner_sandbox.py           # Execução de código em sandbox
+│   │   └── persistencia/                   # Carregamento de conteúdo e armazenamento de dados
+│   │       ├── carregador_de_conteudo.py   # Carrega o conteúdo do jogo
+│   │       ├── repositorio_json.py         # Persistência em arquivos JSON
+│   │       └── repositorio_memoria.py      # Persistência em memória
+│   │
+│   └── presentation/                       # Interface gráfica e navegação entre telas
+│       ├── navigation/                     # Navegação e gerenciamento de telas
+│       ├── screens/                        # Telas de batalha, trilha e edição de código
+│       └── app.py                          # Inicialização da interface gráfica
 │
-├── main.py                      # Ponto de entrada raiz (inicializa as camadas e chama a UI)
-├── pyproject.toml               # Gerenciamento de dependências e empacotamento usando o 'uv'
-└── .gitignore                   # Arquivos ignorados pelo git (ex: __pycache__, saves locais)
-```
+├── tests/                                  # Suíte de testes automatizados
+│   ├── domain/                             # Testes das regras e entidades do domínio
+│   ├── infrastructure/                     # Testes da camada de infraestrutura
+│   └── conftest.py                         # Fixtures compartilhadas dos testes
+│
+├── .gitignore                              # Arquivos e diretórios ignorados pelo Git
+├── .pre-commit-config.yaml                 # Configuração dos hooks de pré-commit
+├── .python-version                         # Versão de Python definida para o projeto
+├── main.py                                 # Ponto de entrada da aplicação
+├── pyproject.toml                          # Metadados, dependências e configuração do projeto
+└── uv.lock                                 # Versões resolvidas das dependências
