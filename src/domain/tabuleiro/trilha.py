@@ -32,7 +32,7 @@ class Trilha:
         return not self._esta_na_ultima_casa_da_regiao() or self._ha_mais_regioes()
 
     def o_jogo_acabou(self) -> bool:
-        """ndica se o jogador está na última casa da trilha e já a concluiu"""
+        """indica se o jogador está na última casa da trilha e já a concluiu"""
         return not self.tem_proxima_casa() and self.casa_atual()._concluida
 
     # Movimentação

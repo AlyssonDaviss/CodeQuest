@@ -1,9 +1,9 @@
 from ..combate.batalha import Batalha
 from ..desafio.desafio import Desafio
 from ..nucleo.enums.batalha import ResultadoBatalha
+from ..nucleo.erros import CombateEncerradoErro
 from ..progressao.recompensa import Recompensa
 from .casa import Casa
-from ..nucleo.erros import CombateEncerradoErro
 
 
 class CasaBatalha(Casa):

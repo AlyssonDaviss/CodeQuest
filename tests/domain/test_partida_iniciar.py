@@ -2,10 +2,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from domain.personagens.player import Player
 from domain.nucleo.enums.partida import EstadoPartida
-from domain.partida.partida import Partida
 from domain.nucleo.erros import PartidaJaIniciadaErro
+from domain.partida.partida import Partida
 
 
 def criar_partida() -> Partida:
