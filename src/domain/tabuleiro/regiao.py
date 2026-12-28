@@ -35,7 +35,7 @@ class Regiao:
     def esta_concluida(self) -> bool:
         """Verifica se todas as casas da região foram concluídas."""
         for casa in self._casas:
-            if not casa.concluir:
+            if not casa.concluida:
                 return False
         return True
 
