@@ -383,16 +383,35 @@ package "application" {
   ControladorJogo ..> IRepositorio
   ControladorJogo ..> RunnerSandbox
 }
+
 package "presentation" {
-  class App
-  class TelaTrilha
-  class TelaBatalha
-  class TelaEditorCodigo
-  class GerenciadorTelas
+  class App {
+  }
+
+  package "screens" {
+    abstract class TelaBase {
+      {abstract} +criar_widgets(): void
+    }
+
+    class TelaTrilha
+    class TelaBatalha
+    class TelaEditorCodigo
+
+    TelaBase <|-- TelaTrilha
+    TelaBase <|-- TelaBatalha
+    TelaBase <|-- TelaEditorCodigo
+
+    TelaTrilha --> ControladorJogo
+    TelaBatalha --> ControladorJogo
+    TelaEditorCodigo --> ControladorJogo
+  }
+
+  package "navigation" {
+    class GerenciadorTelas
+  }
+
   App --> ControladorJogo
-  TelaTrilha --> ControladorJogo
-  TelaBatalha --> ControladorJogo
-  TelaEditorCodigo --> ControladorJogo
-  GerenciadorTelas --> ControladorJogo
+  App --> GerenciadorTelas
+  GerenciadorTelas --> TelaBase : gerencia
 }
 @enduml
