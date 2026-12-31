@@ -5,10 +5,7 @@ import pytest
 from domain.desafio.desafio import Desafio
 from domain.tabuleiro.casa import Casa
 from domain.tabuleiro.casa_comum import CasaComum
-
-# Casas
-
-# Casa comum
+from domain.tabuleiro.regiao import Regiao
 
 
 def test_casa_e_abstrata():
@@ -44,3 +41,27 @@ def test_reiniciar(desafio_stub: MagicMock) -> None:
     casa.registrar_resultado(aprovado=True)
     casa.reiniciar()
     assert casa.concluida is False
+
+
+def criar_regiao(*concluidas: bool) -> Regiao:
+    regiao = Regiao.__new__(Regiao)
+    regiao._casas = [MagicMock(concluida=valor) for valor in concluidas]
+    return regiao
+
+
+def test_regiao_com_todas_as_casas_concluidas():
+    regiao = criar_regiao(True, True, True)
+
+    assert regiao.esta_concluida() is True
+
+
+def test_regiao_com_a_ultima_casa_pendente():
+    regiao = criar_regiao(True, True, False)
+
+    assert regiao.esta_concluida() is False
+
+
+def test_regiao_com_nenhuma_casa_concluida():
+    regiao = criar_regiao(False, False)
+
+    assert regiao.esta_concluida() is False

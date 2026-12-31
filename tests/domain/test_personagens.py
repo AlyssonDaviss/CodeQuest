@@ -16,11 +16,11 @@ class PersonagemFake(Personagem):
     [(30, 70, True), (100, 0, False), (150, 0, False)],
 )
 def test_receber_dano(dano, vida, vivo):
-    p = PersonagemFake("Heroi", 100, 10, 5)
-    p.receber_dano(dano)
+    personagem = PersonagemFake("Heroi", 100, 10, 5)
+    personagem.receber_dano(dano)
 
-    assert p.pontos_vida == vida
-    assert p.vivo is vivo
+    assert personagem.pontos_vida == vida
+    assert personagem.vivo is vivo
 
 
 @pytest.mark.parametrize(
@@ -28,8 +28,8 @@ def test_receber_dano(dano, vida, vivo):
     [(20, 70), (50, 100), (80, 100)],
 )
 def test_curar_vida(cura, vida):
-    p = PersonagemFake("Heroi", 100, 10, 5)
-    p.receber_dano(50)
-    p.curar_vida(cura)
+    personagem = PersonagemFake("Heroi", 100, 10, 5)
+    personagem.receber_dano(50)
+    personagem.curar_vida(cura)
 
-    assert p.pontos_vida == vida
+    assert personagem.pontos_vida == vida
