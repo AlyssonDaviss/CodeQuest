@@ -7,6 +7,7 @@ from domain.desafio.desafio import Desafio
 from domain.nucleo.erros import CombateEncerradoErro
 from domain.tabuleiro.casa_batalha import CasaBatalha
 
+
 @pytest.fixture
 def batalha() -> MagicMock:
     mock = MagicMock(spec=Batalha)

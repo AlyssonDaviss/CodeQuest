@@ -30,7 +30,7 @@ class Acao(ABC):
     def executar(self):
         pass
 
-class execultar(ABC):
+class Execultar(ABC):
     """
     Execulta a ação correspondente.
     """
