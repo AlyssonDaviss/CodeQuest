@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import Any, Self
 
 from domain.nucleo.erros import CodeQuestErro
 
@@ -17,18 +18,32 @@ class Personagem(ABC):
 
     def __init__(
         self,
-        nome: str,
-        pontos_vida_max: int,
-        ataque: int,
-        defesa: int,
-        vivo: bool = True
+        nome: Any,
+        pontos_vida_max: Any,
+        ataque: Any,
+        defesa: Any,
+        pontos_vida = None,
+        vivo = None
     ) -> None:
-        self._nome = nome
-        self._pontos_vida_max = pontos_vida_max
-        self._pontos_vida = pontos_vida_max
-        self._ataque = ataque
-        self._defesa = defesa
-        self._vivo = vivo
+
+        self.nome = nome
+        self.pontos_vida_max = pontos_vida_max
+
+        if pontos_vida is None:
+            self.pontos_vida = pontos_vida_max
+        else:
+            self.pontos_vida = pontos_vida
+
+        self.ataque = ataque
+        self.defesa = defesa
+
+        if vivo is None:
+            if pontos_vida == 0:
+                self._vivo = False
+            else:
+                self._vivo = True
+        else:
+            self._vivo = vivo
 
     # Abaixo temos os getters e setters dos atríbutos de Personagem ( achei melhor todos ter )
 
@@ -38,12 +53,12 @@ class Personagem(ABC):
 
     @nome.setter
     def nome(self, nome) -> None:
-        nome = nome.strip() # Eliminando espaços inúteis
         if isinstance(nome, str): # Deve ser uma string
-            if len(nome) <= 100: # Decidi por deixar o limite de caracteres em 100
+            nome = nome.strip() # Eliminando espaços inúteis
+            if 0 < len(nome) <= 100: # Decidi por deixar o limite de caracteres em 100
                 self._nome = nome
             else:
-                raise CodeQuestErro("O atributo 'nome' do personagem deve ter no máximo 100 caracteres")
+                raise CodeQuestErro("O atributo 'nome' do personagem deve ter entre 0 e 100 caracteres")
         else:
             raise CodeQuestErro("O atributo 'nome' do personagem deve ser do tipo 'str'")
 
@@ -53,7 +68,7 @@ class Personagem(ABC):
 
     @pontos_vida_max.setter
     def pontos_vida_max(self, pontos_max) -> None:
-        if isinstance(pontos_max, int): # Deve ser um inteiro
+        if isinstance(pontos_max, int) and not isinstance(pontos_max, bool): # Deve ser um inteiro
             if pontos_max > 0: # O personagem deve ter pelo menos 1 ponto de vida
                 self._pontos_vida_max = pontos_max
             else:
@@ -67,7 +82,7 @@ class Personagem(ABC):
 
     @pontos_vida.setter
     def pontos_vida(self, pontos_vida) -> None:
-        if isinstance(pontos_vida, int): # Deve ser um inteiro
+        if isinstance(pontos_vida, int) and not isinstance(pontos_vida, bool): # Deve ser um inteiro
             if pontos_vida <= self.pontos_vida_max: # Não pode ser um valor maior que o que está em 'pontos_vida_max'
                 if pontos_vida >= 0: # Não pode ser um valor negativo
                     self._pontos_vida = pontos_vida
@@ -86,7 +101,7 @@ class Personagem(ABC):
 
     @ataque.setter
     def ataque(self, ataque) -> None:
-        if isinstance(ataque, int): # Deve ser um inteiro
+        if isinstance(ataque, int) and not isinstance(ataque, bool): # Deve ser um inteiro
             if ataque >= 0: # Não pode ser valor negativo
                 self._ataque = ataque
             else:
@@ -100,7 +115,7 @@ class Personagem(ABC):
 
     @defesa.setter
     def defesa(self, defesa) -> None:
-        if isinstance(defesa, int): # Deve ser um inteiro
+        if isinstance(defesa, int) and not isinstance(defesa, bool): # Deve ser um inteiro
             if defesa >= 0: # Não pode ser valor negativo
                 self._defesa = defesa
             else:
@@ -146,6 +161,32 @@ class Personagem(ABC):
         else:
             self.pontos_vida = pontos_vida
         self._vivo = True # Revive o personagem
+
+    def restaurar_estado(self, estado_salvo: dict[str, Any]) -> None:
+        """
+        Restaura o estado dos atributos do personagem a partir de um estado salvo
+        """
+        self.nome = estado_salvo["nome"]
+        self.pontos_vida_max = estado_salvo["pontos_vida_max"]
+        self.pontos_vida = estado_salvo["pontos_vida"]
+        self.ataque = estado_salvo["ataque"]
+        self.defesa = estado_salvo["defesa"]
+        self._vivo = estado_salvo["vivo"]
+
+    @abstractmethod
+    def to_dict(self) -> dict[str, Any]:
+        """
+        Retorna o estado atual do personagem em um dicionário
+        """
+        pass
+
+    @classmethod
+    @abstractmethod
+    def from_dict(cls, dicionario: dict[str, Any]) -> Self:
+        """
+        Instancia personagem através de um dicionário que contenha seus atributos
+        """
+        pass
 
     @abstractmethod
     def atacar(self):
