@@ -15,6 +15,12 @@ class Personagem(ABC):
     _defesa (int): Representa a quantidade de dano recebido que um personagem pode anular
     _vivo (bool): Indica se o personagem está vivo ou não
     """
+    _nome: str
+    _pontos_vida: int
+    _pontos_vida_max: int
+    _ataque: int
+    _defesa: int
+    _vivo: bool
 
     def __init__(
         self,
