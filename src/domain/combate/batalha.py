@@ -32,8 +32,8 @@ class Batalha:
     def iniciar(self) -> None:
         """Salva o estado dos personagens e começa a batalha."""
         # Guardar o estado do jogador e do inimigo
-        self._estado_jogador = self._jogador.salvar_estado()
-        self._estado_inimigo = self._inimigo.salvar_estado()
+        self._estado_jogador = self._jogador.to_dict()
+        self._estado_inimigo = self._inimigo.to_dict()
         # Marcar como iniciada
         self._iniciada = True
 

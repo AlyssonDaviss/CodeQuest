@@ -3,19 +3,36 @@ from unittest.mock import MagicMock
 import pytest
 
 from domain.combate.batalha import Batalha
+from domain.personagens.personagem import Personagem
+
+
+class PersonagemFake(Personagem):
+    def atacar(self):
+        pass
+
+    def defender(self):
+        pass
+
+    def to_dict(self):
+        campos = ("nome", "pontos_vida_max", "pontos_vida", "ataque", "defesa", "vivo")
+        return {campo: getattr(self, campo) for campo in campos}
+
+    @classmethod
+    def from_dict(cls, dicionario):
+        return cls(**dicionario)
 
 
 @pytest.fixture
 def jogador():
     mock = MagicMock()
-    mock.salvar_estado.return_value = {"pontos_vida": 70}
+    mock.to_dict.return_value = {"pontos_vida": 70}
     return mock
 
 
 @pytest.fixture
 def inimigo():
     mock = MagicMock()
-    mock.salvar_estado.return_value = {"pontos_vida": 50}
+    mock.to_dict.return_value = {"pontos_vida": 50}
     return mock
 
 
@@ -33,8 +50,8 @@ def test_iniciar_salva_o_estado_dos_dois(batalha, jogador, inimigo):
     batalha.iniciar()
 
     assert batalha.iniciada is True
-    jogador.salvar_estado.assert_called_once_with()
-    inimigo.salvar_estado.assert_called_once_with()
+    jogador.to_dict.assert_called_once_with()
+    inimigo.to_dict.assert_called_once_with()
 
 
 def test_reiniciar_restaura_os_dois(batalha, jogador, inimigo):
@@ -54,3 +71,16 @@ def test_reiniciar_batalha_parada_nao_faz_nada(batalha, jogador, inimigo):
     assert batalha.iniciada is False
     jogador.restaurar_estado.assert_not_called()
     inimigo.restaurar_estado.assert_not_called()
+
+
+def test_reiniciar_com_personagens_de_verdade():
+    heroi = PersonagemFake("Heroi", 100, 10, 5)
+    slime = PersonagemFake("Slime", 50, 8, 2)
+    batalha = Batalha(heroi, slime)
+    batalha.iniciar()
+    heroi.receber_dano(100)
+
+    batalha.reiniciar()
+
+    assert heroi.pontos_vida == 100
+    assert heroi.vivo is True

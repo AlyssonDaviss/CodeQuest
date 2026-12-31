@@ -9,7 +9,7 @@ class Acao(ABC):
     Classe abstrata para ações
     """
 
-    def __init__(self, nome: str, desafio: Desafio, desbloqueada: bool = False):
+    def __init__(self, nome: str, desafio: Desafio, desbloqueada: bool = False) -> None:
         self._nome = nome
         self._desafio = desafio
         self._desbloqueada = desbloqueada
