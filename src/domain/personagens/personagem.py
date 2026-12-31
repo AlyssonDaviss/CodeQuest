@@ -120,7 +120,8 @@ class Personagem(ABC):
         """
         if dano >= self.pontos_vida:
             self.pontos_vida = 0
-        self.pontos_vida -= dano
+        else:
+            self.pontos_vida -= dano
 
     def curar_vida(self, pontos_cura: int) -> None:
         """
@@ -128,7 +129,8 @@ class Personagem(ABC):
         """
         if self.pontos_vida + pontos_cura >= self.pontos_vida_max:
             self.pontos_vida = self.pontos_vida_max
-        self.pontos_vida += pontos_cura
+        else:
+            self.pontos_vida += pontos_cura
 
     def reviver(self, pontos_vida: int | None = None) -> None:
         """
