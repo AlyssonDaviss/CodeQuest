@@ -1,6 +1,7 @@
 from ..personagens.personagem import Personagem
 from .acoes.acao import Acao
 
+
 class Turno:
     def __init__(self, autor: Personagem, acao: Acao, resultado: str) -> None:
         self._autor = autor

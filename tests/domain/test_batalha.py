@@ -3,6 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from domain.combate.batalha import Batalha
+from domain.nucleo.erros import CodeQuestErro
 from domain.personagens.personagem import Personagem
 
 
@@ -84,3 +85,30 @@ def test_reiniciar_com_personagens_de_verdade():
 
     assert heroi.pontos_vida == 100
     assert heroi.vivo is True
+
+def test_registrar_turno_alterna_a_vez(batalha, jogador, inimigo):
+    batalha.iniciar()
+    acao = MagicMock()
+
+    primeiro = batalha.registrar_turno(acao, "acertou")
+    segundo = batalha.registrar_turno(acao, "errou")
+
+    assert primeiro.autor is jogador
+    assert segundo.autor is inimigo
+    assert batalha.turnos == (primeiro, segundo)
+    assert batalha.vez is jogador
+
+
+def test_registrar_turno_sem_iniciar(batalha):
+    with pytest.raises(CodeQuestErro):
+        batalha.registrar_turno(MagicMock(), "acertou")
+
+
+def test_reiniciar_devolve_a_vez_ao_jogador(batalha, jogador):
+    batalha.iniciar()
+    batalha.registrar_turno(MagicMock(), "acertou")
+
+    batalha.reiniciar()
+
+    assert batalha.vez is jogador
+    assert batalha.turnos == ()

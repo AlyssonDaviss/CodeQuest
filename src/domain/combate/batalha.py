@@ -1,4 +1,6 @@
+from ..nucleo.erros import CodeQuestErro
 from ..personagens.personagem import Personagem
+from .acoes.acao import Acao
 from .turno import Turno
 
 
@@ -12,6 +14,7 @@ class Batalha:
         self._iniciada = False
         self._estado_jogador: dict[str, int] = {}
         self._estado_inimigo: dict[str, int] = {}
+        self._vez = jogador
 
     @property
     def jogador(self) -> Personagem:
@@ -28,6 +31,10 @@ class Batalha:
     @property
     def iniciada(self) -> bool:
         return self._iniciada
+
+    @property
+    def vez(self) -> Personagem:
+        return self._vez
 
     def iniciar(self) -> None:
         """Salva o estado dos personagens e começa a batalha."""
@@ -49,3 +56,20 @@ class Batalha:
         self._inimigo.restaurar_estado(self._estado_inimigo)
         # Limpar os turnos
         self._turnos.clear()
+        # Devolve a vez ao jogador
+        self._vez = self._jogador
+
+    def registrar_turno(self, acao: Acao, resultado: str) -> Turno:
+        # Verifica se a batalha está iniciada
+        if not self._iniciada:
+            raise CodeQuestErro("A batalha não foi iniciada")
+        # Cria o turno e adiciona na lista
+        turno = Turno(self._vez, acao, resultado)
+        self._turnos.append(turno)
+        # Alterna o turno
+        if self._vez is self.jogador:
+            self._vez = self.inimigo
+        else:
+            self._vez = self.jogador
+        # Devolve o turno
+        return turno
