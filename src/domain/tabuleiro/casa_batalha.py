@@ -47,6 +47,7 @@ class CasaBatalha(Casa):
     def _tratar_reprovacao(self) -> None:
         """Não inicia a batalha quando o desafio é reprovado."""
         # A reprovação não altera o estado da batalha nem da casa.
+        # Penalidade: a definir (regra atual: refazer o desafio desde o início).
         ...
 
     def verificar_resultado(self) -> ResultadoBatalha:

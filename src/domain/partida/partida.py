@@ -84,7 +84,7 @@ class Partida:
             raise PartidaNaoEmAndamentoErro()
         if self.trilha.o_jogo_acabou():
             self.finalizar()
-            return True
+            return True  # Podemos verificar esse retorno melhor quando fizermos o controlador
         casa = self.trilha.casa_atual()
         # A casa precisa ser concluída antes que o avanço seja permitido.
         if not casa.concluida:

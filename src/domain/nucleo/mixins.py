@@ -41,6 +41,13 @@ class EmpilhavelMixin:
         else:
             raise EmpilhavelErro("Pilha máxima do item atingida")
 
+    # TALVEZ NÃO SEJA PRECISO ESSE MÉTODO, BASTANDO APENAS SELECIONAR O ITEM PEGANDO UMA UNIDADE
+    # def desempilhar(self):
+    #     if self.pilha_atual >= 2:
+    #         self.pilha_atual -= 1
+    #     else:
+    #         raise EmpilhavelErro("Pilha mínima do item atingida")
+
     def pilha_cheia(self):
         """Indica se a pilha atingiu a quantidade máxima."""
         return self.pilha_atual == self.pilha_maxima

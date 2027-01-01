@@ -115,6 +115,9 @@ def executar(dados: dict) -> dict:
             "variaveis": variaveis_capturadas,
         }
 
+    # verifica os asserts e retorna quando não passar, mas ainda
+    # precisa ser melhorado para trabalhar com todos os
+    # asserts em simultaneo
     for i, teste in enumerate(testes, start=1):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
