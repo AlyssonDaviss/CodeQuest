@@ -3,9 +3,9 @@ from unittest.mock import MagicMock
 import pytest
 
 from domain.combate.batalha import Batalha
+from domain.nucleo.enums.batalha import ResultadoBatalha
 from domain.nucleo.erros import CodeQuestErro, CombateEncerradoErro
 from domain.personagens.personagem import Personagem
-from domain.nucleo.enums.batalha import ResultadoBatalha
 
 
 class PersonagemFake(Personagem):

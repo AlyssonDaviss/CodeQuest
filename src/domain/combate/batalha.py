@@ -1,8 +1,8 @@
+from ..nucleo.enums.batalha import ResultadoBatalha
 from ..nucleo.erros import CodeQuestErro, CombateEncerradoErro
 from ..personagens.personagem import Personagem
 from .acoes.acao import Acao
 from .turno import Turno
-from ..nucleo.enums.batalha import ResultadoBatalha
 
 
 class Batalha:

@@ -4,9 +4,9 @@ import pytest
 
 from domain.combate.batalha import Batalha
 from domain.desafio.desafio import Desafio
+from domain.nucleo.enums.batalha import ResultadoBatalha
 from domain.nucleo.erros import CombateEncerradoErro
 from domain.tabuleiro.casa_batalha import CasaBatalha
-from domain.nucleo.enums.batalha import ResultadoBatalha
 
 
 @pytest.fixture
