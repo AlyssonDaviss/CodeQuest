@@ -6,6 +6,7 @@ from domain.combate.batalha import Batalha
 from domain.desafio.desafio import Desafio
 from domain.nucleo.erros import CombateEncerradoErro
 from domain.tabuleiro.casa_batalha import CasaBatalha
+from domain.nucleo.enums.batalha import ResultadoBatalha
 
 
 @pytest.fixture
@@ -43,3 +44,18 @@ def test_aprovar_casa_ja_concluida_lanca_erro_e_nao_inicia_batalha(casa, batalha
         casa.registrar_resultado(aprovado=True)
 
     batalha.iniciar.assert_not_called()
+
+@pytest.mark.parametrize(
+    ("resultado", "concluida", "reinicios"),
+    [
+        (ResultadoBatalha.EM_ANDAMENTO, False, 0),
+        (ResultadoBatalha.VITORIA, True, 0),
+        (ResultadoBatalha.DERROTA, False, 1),
+    ],
+)
+def test_verificar_resultado(casa, batalha, resultado, concluida, reinicios):
+    batalha.resultado = resultado
+
+    assert casa.verificar_resultado() == resultado
+    assert casa.concluida is concluida
+    assert batalha.reiniciar.call_count == reinicios

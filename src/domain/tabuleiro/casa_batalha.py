@@ -53,7 +53,7 @@ class CasaBatalha(Casa):
     def verificar_resultado(self) -> ResultadoBatalha:
         # Ler o resultado que a BATALHA deu.
         # depois de implementar substitua os raises por return resultado
-        resultado = NotImplementedError
+        resultado = self.batalha.resultado
 
         # Se ainda está em andamento: não fazer nada.
         if resultado == ResultadoBatalha.EM_ANDAMENTO:

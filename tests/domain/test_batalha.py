@@ -3,8 +3,9 @@ from unittest.mock import MagicMock
 import pytest
 
 from domain.combate.batalha import Batalha
-from domain.nucleo.erros import CodeQuestErro
+from domain.nucleo.erros import CodeQuestErro, CombateEncerradoErro
 from domain.personagens.personagem import Personagem
+from domain.nucleo.enums.batalha import ResultadoBatalha
 
 
 class PersonagemFake(Personagem):
@@ -112,3 +113,33 @@ def test_reiniciar_devolve_a_vez_ao_jogador(batalha, jogador):
 
     assert batalha.vez is jogador
     assert batalha.turnos == ()
+
+@pytest.mark.parametrize(
+    ("dano_heroi", "dano_slime", "esperado"),
+    [
+        (0, 0, ResultadoBatalha.EM_ANDAMENTO),
+        (0, 50, ResultadoBatalha.VITORIA),
+        (100, 0, ResultadoBatalha.DERROTA),
+    ],
+)
+def test_resultado(dano_heroi, dano_slime, esperado):
+    heroi = PersonagemFake("Heroi", 100, 10, 5)
+    slime = PersonagemFake("Slime", 50, 8, 2)
+    batalha = Batalha(heroi, slime)
+    batalha.iniciar()
+
+    heroi.receber_dano(dano_heroi)
+    slime.receber_dano(dano_slime)
+
+    assert batalha.resultado == esperado
+
+
+def test_nao_registra_turno_apos_o_fim():
+    heroi = PersonagemFake("Heroi", 100, 10, 5)
+    slime = PersonagemFake("Slime", 50, 8, 2)
+    batalha = Batalha(heroi, slime)
+    batalha.iniciar()
+    slime.receber_dano(50)
+
+    with pytest.raises(CombateEncerradoErro):
+        batalha.registrar_turno(MagicMock(), "acertou")

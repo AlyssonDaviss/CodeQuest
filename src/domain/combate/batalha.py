@@ -1,7 +1,8 @@
-from ..nucleo.erros import CodeQuestErro
+from ..nucleo.erros import CodeQuestErro, CombateEncerradoErro
 from ..personagens.personagem import Personagem
 from .acoes.acao import Acao
 from .turno import Turno
+from ..nucleo.enums.batalha import ResultadoBatalha
 
 
 class Batalha:
@@ -36,6 +37,14 @@ class Batalha:
     def vez(self) -> Personagem:
         return self._vez
 
+    @property
+    def resultado(self) -> ResultadoBatalha:
+        if self.jogador.vivo and self.inimigo.vivo:
+            return ResultadoBatalha.EM_ANDAMENTO
+        if self.jogador.vivo:
+            return ResultadoBatalha.VITORIA
+        return ResultadoBatalha.DERROTA
+        
     def iniciar(self) -> None:
         """Salva o estado dos personagens e começa a batalha."""
         # Guardar o estado do jogador e do inimigo
@@ -63,6 +72,8 @@ class Batalha:
         # Verifica se a batalha está iniciada
         if not self._iniciada:
             raise CodeQuestErro("A batalha não foi iniciada")
+        if self.resultado != ResultadoBatalha.EM_ANDAMENTO:
+            raise CombateEncerradoErro("A batalha já terminou")
         # Cria o turno e adiciona na lista
         turno = Turno(self._vez, acao, resultado)
         self._turnos.append(turno)
