@@ -18,6 +18,7 @@ class TelaTrilha(TelaBase):
         super().__init__(master, gerenciador)
 
     def criar_widgets(self):
+        """Cria o cabeçalho, a área do mapa e o painel lateral."""
         self.grid_columnconfigure(0, weight=3)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(1, weight=1)
@@ -28,8 +29,8 @@ class TelaTrilha(TelaBase):
         self._criar_painel_lateral()
 
     # ---------------- CABEÇALHO ----------------
-
     def _criar_cabecalho(self):
+        """Cria o cabeçalho com título, subtítulo e botão de perfil."""
         self.cabecalho = ctk.CTkFrame(
             self,
             fg_color="#243B30",
@@ -72,8 +73,8 @@ class TelaTrilha(TelaBase):
         self.botao_perfil.grid(row=0, column=2, padx=30)
 
     # ---------------- ÁREA DO MAPA ----------------
-
     def _criar_area_mapa(self):
+        """Cria a área visual da região e seu mapa."""
         self.area_mapa = ctk.CTkFrame(
             self,
             fg_color="#31583D",
@@ -117,10 +118,10 @@ class TelaTrilha(TelaBase):
             padx=15,
             pady=(0, 15)
         )
-    
-    # ---------------- PAINEL LATERAL ----------------
 
+    # ---------------- PAINEL LATERAL ----------------
     def _criar_painel_lateral(self):
+        """Cria o painel lateral com status e informações da jornada."""
         self.painel_lateral = ctk.CTkFrame(
             self,
             fg_color="#243B30",
@@ -145,7 +146,6 @@ class TelaTrilha(TelaBase):
         self.titulo_painel.pack(pady=(20, 15))
 
         # ---------------- STATUS DO JOGADOR ----------------
-
         self.label_vidas = ctk.CTkLabel(
             self.painel_lateral,
             text="VIDAS",
@@ -184,7 +184,6 @@ class TelaTrilha(TelaBase):
         self.xp.pack(side="left", expand=True)
 
         # ---------------- INFORMAÇÕES DA REGIÃO ----------------
-
         self.separador = ctk.CTkFrame(
             self.painel_lateral,
             height=2,
@@ -210,7 +209,6 @@ class TelaTrilha(TelaBase):
         self.descricao_regiao.pack(pady=(0, 15))
 
         # ---------------- CONCEITOS ----------------
-
         self.titulo_conceitos = ctk.CTkLabel(
             self.painel_lateral,
             text="CONCEITOS ABORDADOS",
@@ -242,7 +240,6 @@ class TelaTrilha(TelaBase):
             ).pack(fill="x", padx=15, pady=7)
 
         # ---------------- BOTÕES ----------------
-
         self.botao_proxima_regiao = ctk.CTkButton(
             self.painel_lateral,
             text="PRÓXIMA REGIÃO",

@@ -5,10 +5,12 @@ from .regiao import Regiao
 
 
 class Trilha:
+    """Representa a sequência de regiões e casas percorridas na partida."""
+
     def __init__(self, regioes: list[Regiao]) -> None:
         self._regioes = list(regioes)
-        self._i_regiao = 0  # Indice da região atual
-        self._i_casa = 0  # Indice da casa atual
+        self._i_regiao = 0  # Índice da região atual
+        self._i_casa = 0  # Índice da casa atual
 
     # Coleta de informações
     def regiao_atual(self) -> Regiao:

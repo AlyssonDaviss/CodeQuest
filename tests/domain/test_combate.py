@@ -12,7 +12,7 @@ from domain.nucleo.enums.batalha import ResultadoBatalha
 @pytest.fixture
 def batalha() -> MagicMock:
     mock = MagicMock(spec=Batalha)
-    mock.iniciar = MagicMock()  # nome provisório: troque pelo do COM-06
+    mock.iniciar = MagicMock()
     return mock
 
 

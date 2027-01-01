@@ -25,46 +25,42 @@ class CasaBatalha(Casa):
 
     @property
     def batalha(self) -> Batalha:
+        """Batalha associada à casa."""
         return self._batalha
 
     def reiniciar(self) -> None:
         """Reinicia a casa e a batalha juntas."""
         super().reiniciar()
-        self._batalha.reiniciar()  # a Batalha precisa ter esse método
+        self._batalha.reiniciar()
 
-    # Trabalha em cima do resultado do desafio
     def _tratar_aprovacao(self) -> None:
-        # Antes de tudo: se a casa já foi concluída, lançar CombateEncerradoErro.
-        # O código foi aprovado: começa a batalha.
-        # Implementar a Batalha primeiro (ela decide como o "iniciar" se chama).
-        # NÃO marcar a casa como concluída aqui: quem conclui é o resultado da batalha.
+        """Inicia a batalha quando o desafio foi aprovado.
+
+        Raises:
+            CombateEncerradoErro: se a casa já foi concluída.
+        """
         if self.concluida:
             raise CombateEncerradoErro()
-        self._batalha.iniciar()  # nome provisório: troque pelo que o COM-06 definir
+        # A vitória é decidida pela Batalha e só então conclui esta casa.
+        self._batalha.iniciar()
 
     def _tratar_reprovacao(self) -> None:
-        # Antes de tudo: se a casa já foi concluída, lançar CombateEncerradoErro.
-        # Reprovado antes da batalha: a batalha não começa.
-        # Penalidade: a definir (regra atual: refazer o desafio desde o início).
-        # Não olhar o resultado da batalha aqui: ela nem começou.
+        """Não inicia a batalha quando o desafio é reprovado."""
+        # A reprovação não altera o estado da batalha nem da casa.
         ...
 
-    # Trabalha em cima do resultado da batalha
     def verificar_resultado(self) -> ResultadoBatalha:
-        # Ler o resultado que a BATALHA deu.
-        # depois de implementar substitua os raises por return resultado
+        """Consulta o resultado da batalha e atualiza o estado da casa."""
         resultado = self.batalha.resultado
 
-        # Se ainda está em andamento: não fazer nada.
         if resultado == ResultadoBatalha.EM_ANDAMENTO:
             return resultado
 
-        # Se o inimigo foi derrotado: marcar a casa como concluída.
         if resultado == ResultadoBatalha.VITORIA:
             self._marcar_concluida()
 
-        # Se o jogador perdeu: reiniciar a casa (e a batalha, via reiniciar()).
         elif resultado == ResultadoBatalha.DERROTA:
+            # Derrota reinicia a casa e a batalha para permitir nova tentativa.
             self.reiniciar()
 
         return resultado

@@ -17,14 +17,17 @@ class Casa(ABC):
 
     @property
     def numero(self) -> int:
+        """Posição numérica da casa na região."""
         return self._numero
 
     @property
     def desafio(self):
+        """Desafio de programação associado à casa."""
         return self._desafio
 
     @property
     def concluida(self) -> bool:
+        """Indica se a casa já foi concluída."""
         return self._concluida
 
     def registrar_resultado(self, aprovado: bool) -> None:

@@ -12,6 +12,7 @@ class CasaComum(Casa):
         super().__init__(numero, desafio, recompensa)
 
     def _tratar_aprovacao(self) -> None:
+        """Marca a casa como concluída após a aprovação."""
         self._marcar_concluida()
 
     def _tratar_reprovacao(self) -> None:

@@ -31,7 +31,6 @@ BUILTINS_PROIBIDOS = {
     "bytearray",
 }
 
-# cria o dicionário dos builtins que funcionam na sandbox
 BUILTINS_PERMITIDOS = {
     name: valor
     for name, valor in vars(builtins).items()
@@ -39,8 +38,9 @@ BUILTINS_PERMITIDOS = {
 }
 
 
-# substituição de funções de interação com terminal
+# Substituição de funções de interação com terminal
 def NO_OPEN(*args, **kargs) -> None:
+    """Substitui funções de terminal que não devem produzir saída."""
     return None
 
 
@@ -49,11 +49,12 @@ BUILTINS_PERMITIDOS["breakpoint"] = NO_OPEN
 BUILTINS_PERMITIDOS["help"] = NO_OPEN
 
 
-# opção para funções proibidas se quiser informar ao jogador que são proibidas
+# Opção para informar ao jogador que uma função está proibida
 def _bloquear(nome: str, motivo: str) -> Callable[..., Any]:
+    """Cria uma função que bloqueia o uso de um recurso proibido."""
 
     def _funcao_bloquada(*args, **kargs):
-        """*args e **kargs são apenas uma lixeira para os argumentos das funções bloquadas"""
+        """Lança um erro ao tentar usar a função bloqueada."""
         raise FuncaoProibidaErro(nome, motivo)
 
     return _funcao_bloquada
@@ -71,8 +72,9 @@ BUILTINS_PERMITIDOS["__import__"] = _bloquear(
 )
 
 
-# validação de segurança no código
+# Validação de segurança no código
 def _validar_ast(codigo: str) -> None:
+    """Verifica atributos internos não permitidos na árvore de sintaxe."""
     arvore_sintatica = ast.parse(codigo)
     for no in ast.walk(arvore_sintatica):
         if isinstance(no, ast.Attribute) and no.attr.startswith("__"):
@@ -80,18 +82,22 @@ def _validar_ast(codigo: str) -> None:
 
 
 def executar(dados: dict) -> dict:
+    """Executa o código e os testes informados dentro da sandbox.
+
+    Retorna um dicionário com aprovação, motivo, mensagem e variáveis capturadas.
+    """
     codigo_usuario: str = dados["codigo"]
     testes: list[str] = dados["testes"]
     variaveis_capturadas: list[str] = dados["variaveis_capturadas"]
 
     ambiente = {"__builtins__": BUILTINS_PERMITIDOS}
 
-    # executa o código do jogador
     try:
         _validar_ast(codigo_usuario)
 
         """dentro do bloco with tudo que iria para o console é
         redirecionado para io.StringIO()"""
+        # A saída do código não pode aparecer diretamente no terminal da aplicação.
         with contextlib.redirect_stdout(io.StringIO()):
             exec(codigo_usuario, ambiente)
 
@@ -109,9 +115,6 @@ def executar(dados: dict) -> dict:
             "variaveis": variaveis_capturadas,
         }
 
-    """verifica os asserts e retorna quando não passar, mas ainda
-    precisa ser melhorado para trabalhar com todos os
-    asserts em simultaneo"""
     for i, teste in enumerate(testes, start=1):
         try:
             with contextlib.redirect_stdout(io.StringIO()):

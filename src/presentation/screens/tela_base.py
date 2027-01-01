@@ -11,7 +11,7 @@ from presentation.navigation.gerenciador_telas import GerenciadorTelas
 
 class TelaBase(ABC, ctk.CTkFrame):
     """
-    Classe abstrata que é o modelo para todas as telas que ocupam a janela inteira    
+    Classe abstrata que é o modelo para todas as telas que ocupam a janela inteira
     """
     def __init__(self, master: App, gerenciador: GerenciadorTelas):
         """
@@ -21,10 +21,11 @@ class TelaBase(ABC, ctk.CTkFrame):
         """
         super().__init__(master=master)
         self.gerenciador = gerenciador
-        self.pack(fill="both", expand=True)  # Faz ocupar a janela inteira
+        self.pack(fill="both", expand=True)
 
-        self.criar_widgets()  # Cria os widgets automaticamente
+        self.criar_widgets()
 
     @abstractmethod
     def criar_widgets(self):
+        """Método abstrato que cria os widgets da tela concreta."""
         pass

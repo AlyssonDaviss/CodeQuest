@@ -3,11 +3,8 @@ from abc import ABC, abstractmethod
 from domain.desafio.desafio import Desafio
 
 
-# Acho que é bom Acao ser uma classe abstrata -> É pq ex atacar e defender vão usar esse contrato kk.
 class Acao(ABC):
-    """
-    Classe abstrata para ações
-    """
+    """Contrato abstrato para uma ação de combate."""
 
     def __init__(self, nome: str, desafio: Desafio, desbloqueada: bool = False) -> None:
         self._nome = nome
@@ -16,23 +13,25 @@ class Acao(ABC):
 
     @property
     def nome(self):
+        """Nome usado para identificar a ação."""
         return self._nome
 
     @property
     def desafio(self):
+        """Desafio associado à ação."""
         return self._desafio
 
     @property
     def desbloqueada(self):
+        """Indica se a ação está disponível ao personagem."""
         return self._desbloqueada
 
     @abstractmethod
     def executar(self):
+        """Método abstrato que executa a ação correspondente."""
         pass
 
 class Execultar(ABC):
-    """
-    Execulta a ação correspondente.
-    """
+    """Contrato abstrato reservado à execução de ações."""
     pass
 

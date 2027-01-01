@@ -24,7 +24,9 @@ class Consumivel(EmpilhavelMixin, Item):
         self.quantidade = quantidade
 
     def usar(self):
+        """Não implementado."""
         raise NotImplementedError
 
     def esta_esgotado(self):
+        """Não implementado."""
         raise NotImplementedError

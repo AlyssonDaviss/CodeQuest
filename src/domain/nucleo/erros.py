@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-# No Notion tem modelos para os erros que podemos lançar
-
 
 class CodeQuestErro(Exception):
     """Erro base de todo o jogo.
@@ -24,7 +22,6 @@ class CodeQuestErro(Exception):
 
 # Tabuleiro
 
-
 class ErroTabuleiro(CodeQuestErro):
     """Erro ao navegar ou montar o tabuleiro."""
 
@@ -36,8 +33,8 @@ class FimDaTrilhaErro(ErroTabuleiro):
 
     mensagem_padrao = "Não há próxima casa: você chegou ao fim da trilha."
 
-# Partida
 
+# Partida
 
 class ErroPartida(CodeQuestErro):
     """Erro no estado ou nas regras gerais da partida."""
@@ -69,8 +66,8 @@ class PartidaIncompletaErro(CodeQuestErro):
 
     mensagem_padrao = "Ainda existem casas a serem concluídas na partida."
 
-# Sandbox
 
+# Sandbox
 
 class ErroSandbox(CodeQuestErro):
     """Classe base de todos os erros na sandbox"""
@@ -79,6 +76,8 @@ class ErroSandbox(CodeQuestErro):
 
 
 class FuncaoProibidaErro(ErroSandbox):
+    """Erro lançado ao usar uma função ou recurso bloqueado."""
+
     def __ini__(self, nome: str, motivo: str):
         self.nome = nome
         self.motivo = motivo
@@ -86,7 +85,6 @@ class FuncaoProibidaErro(ErroSandbox):
 
 
 # Combate
-
 
 class ErroCombate(CodeQuestErro):
     """Erro durante uma batalha."""
@@ -101,7 +99,6 @@ class CombateEncerradoErro(ErroCombate):
 
 # Inventario
 
-
 class ErroInventario(CodeQuestErro):
     """Erro ao manipular o inventário."""
 
@@ -115,7 +112,6 @@ class EmpilhavelErro(ErroInventario):
 
 
 # Itens
-
 
 class ErroItem(CodeQuestErro):
     """Erro ao lidar com um tipo de item"""

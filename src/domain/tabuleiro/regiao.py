@@ -13,10 +13,12 @@ class Regiao:
 
     @property
     def nome(self) -> str:
+        """Nome da região."""
         return self._nome
 
     @property
     def conteudo_python(self) -> str:
+        """Conteúdo de Python abordado pela região."""
         return self._conteudo_python
 
     @property
