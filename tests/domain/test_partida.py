@@ -3,12 +3,15 @@ from unittest.mock import MagicMock
 import pytest
 
 from domain.nucleo.enums.partida import EstadoPartida, pode_transicionar
+from domain.nucleo.enums.batalha import ResultadoBatalha
+from domain.tabuleiro.casa_batalha import CasaBatalha
 from domain.nucleo.erros import (
     CasaNaoConcluidaErro,
     ErroPartida,
     PartidaIncompletaErro,
     PartidaJaIniciadaErro,
     PartidaNaoEmAndamentoErro,
+    CasaSemBatalhaErro,
 )
 from domain.partida.partida import Partida
 
@@ -174,3 +177,52 @@ def test_finalizada_nao_pode_ir_para_nao_iniciada():
         EstadoPartida.FINALIZADA,
         EstadoPartida.NAO_INICIADA,
     ) is False
+
+def criar_partida_em_batalha(resultado: ResultadoBatalha) -> Partida:
+    partida = criar_partida()
+    casa = MagicMock(spec=CasaBatalha)
+    casa.verificar_resultado.return_value = resultado
+    partida.trilha.casa_atual.return_value = casa
+    partida.iniciar()
+    return partida
+
+
+@pytest.mark.parametrize(
+    "resultado, tentativas",
+    [
+        (ResultadoBatalha.EM_ANDAMENTO, 3),
+        (ResultadoBatalha.VITORIA, 3),
+        (ResultadoBatalha.DERROTA, 2),
+    ],
+)
+def test_so_a_derrota_custa_tentativa(resultado, tentativas):
+    partida = criar_partida_em_batalha(resultado)
+
+    assert partida.verificar_batalha() == resultado
+    assert partida.tentativas == tentativas
+
+
+def test_derrota_na_ultima_tentativa_perde_a_partida():
+    partida = criar_partida_em_batalha(ResultadoBatalha.DERROTA)
+
+    for _ in range(3):
+        partida.verificar_batalha()
+
+    assert partida.estado is EstadoPartida.PERDIDA
+
+
+def test_verificar_batalha_sem_iniciar_levanta_erro():
+    partida = criar_partida()
+
+    with pytest.raises(PartidaNaoEmAndamentoErro):
+        partida.verificar_batalha()
+
+
+def test_verificar_batalha_em_casa_sem_batalha_levanta_erro():
+    partida = criar_partida()
+    partida.iniciar()
+
+    with pytest.raises(CasaSemBatalhaErro):
+        partida.verificar_batalha()
+
+    assert partida.tentativas == 3

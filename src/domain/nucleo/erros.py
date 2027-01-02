@@ -66,6 +66,11 @@ class PartidaIncompletaErro(CodeQuestErro):
 
     mensagem_padrao = "Ainda existem casas a serem concluídas na partida."
 
+class CasaSemBatalhaErro(CodeQuestErro):
+    """Ação pedida quando a casa não tem batalha."""
+
+    mensagem_padrao = "Esta casa não tem batalha."
+
 
 # Sandbox
 

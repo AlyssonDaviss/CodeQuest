@@ -1,12 +1,15 @@
 from ..nucleo.enums.partida import EstadoPartida, pode_transicionar
+from ..nucleo.enums.batalha import ResultadoBatalha
 from ..nucleo.erros import (
     CasaNaoConcluidaErro,
     PartidaIncompletaErro,
     PartidaJaIniciadaErro,
     PartidaNaoEmAndamentoErro,
+    CasaSemBatalhaErro,
 )
 from ..personagens.player import Player
 from ..tabuleiro.trilha import Trilha
+from ..tabuleiro.casa_batalha import CasaBatalha
 
 
 class Partida:
@@ -91,6 +94,27 @@ class Partida:
             raise CasaNaoConcluidaErro
         self.trilha.avancar()
         return False
+
+    def verificar_batalha(self) -> ResultadoBatalha:
+        """Lê o resultado da batalha da casa atual e cobra a derrota.
+
+        Returns:
+            O resultado informado pela casa: em andamento, vitória ou derrota.
+
+        Raises:
+            PartidaNaoEmAndamentoErro: se a partida não está em andamento.
+            CasaSemBatalhaErro: se a casa atual não é de batalha.
+        """
+        if self._estado is not EstadoPartida.EM_ANDAMENTO:
+            raise PartidaNaoEmAndamentoErro()
+        casa = self.trilha.casa_atual()
+        if not isinstance(casa, CasaBatalha):
+            raise CasaSemBatalhaErro()
+        resultado = casa.verificar_resultado()
+        # Só a derrota custa uma tentativa.
+        if resultado == ResultadoBatalha.DERROTA:
+            self.perder_tentativa()
+        return resultado
 
     # Consulta
     @property
